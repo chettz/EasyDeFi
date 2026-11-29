@@ -1,7 +1,8 @@
 export type LegalRow = { label: string; value: string };
 
 export type LegalBlock =
-  | { kind: "meta" | "prose"; text: string }
+  | { kind: "meta"; text: string }
+  | { kind: "prose"; text: string }
   | { kind: "chapter"; title: string }
   | { kind: "article"; title: string; paragraphs: string[]; emphasis: boolean }
   | { kind: "callout"; title: string; paragraphs: string[] }

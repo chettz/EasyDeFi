@@ -91,14 +91,20 @@ export function LegalDocumentView({ document }: { document: LegalDocument }) {
             </Link>
           );
         }
-        return (
-          <section key={index} className={block.emphasis ? "wallet-legal-article is-emphasis" : "wallet-legal-article"}>
-            <h2>{block.title}</h2>
-            {block.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{linkedText(paragraph, document.slug)}</p>
-            ))}
-          </section>
-        );
+        if (block.kind === "article") {
+          return (
+            <section
+              key={index}
+              className={block.emphasis ? "wallet-legal-article is-emphasis" : "wallet-legal-article"}
+            >
+              <h2>{block.title}</h2>
+              {block.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{linkedText(paragraph, document.slug)}</p>
+              ))}
+            </section>
+          );
+        }
+        return null;
       })}
     </article>
   );
