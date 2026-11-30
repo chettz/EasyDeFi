@@ -4,7 +4,7 @@ import { usePrivy } from "@privy-io/react-auth";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import AssetLoader from "@/features/assets/loader";
+import PageSkeleton from "@/features/loading/PageSkeleton";
 import {
   activityIcon,
   activityTitle,
@@ -108,7 +108,7 @@ export default function ProductTransactionsPage() {
     }
   }
 
-  if (!list) return <AssetLoader />;
+  if (!list) return <PageSkeleton kind="transactions" />;
 
   const visible = list.transactions.filter((transaction) => filter === "ALL" || transaction.type === filter);
 

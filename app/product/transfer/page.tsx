@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { formatUnits } from "viem";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useUsdcPortfolioBalance } from "@/hooks/useUsdcPortfolioBalance";
 
 function displayUsdc(value: bigint) {
@@ -18,7 +19,7 @@ export default function TransferPage() {
       <section className="wallet-balance-card" aria-live="polite">
         <span className="wallet-balance-label">입출금 가능한 금액</span>
         <strong className="wallet-balance-value">
-          {loading ? "확인 중" : `${displayUsdc(mainnetTotal ?? BigInt(0))} USDC`}
+          {loading ? <Skeleton className="sk-inline" width={140} height={28} radius={8} /> : `${displayUsdc(mainnetTotal ?? BigInt(0))} USDC`}
         </strong>
       </section>
       {failed && (

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { ChoiceField } from "@/features/deposit/ChoiceField";
 import { ChoiceMark } from "@/features/deposit/choice-mark";
 import { useDepositAccounts } from "@/hooks/useDepositAccounts";
@@ -156,7 +157,10 @@ export function DepositFlow({ variant = "product" }: { variant?: "lab" | "produc
       <div className="wallet-address-box">
         <span className="wallet-field-label">입금 주소</span>
         <div className="wallet-address-value">
-          <span>{depositAddress ?? (isLoading ? "확인 중" : "주소 없음")}</span>
+          <span>
+            {depositAddress ??
+              (isLoading ? <Skeleton className="sk-inline" width="78%" height={16} /> : "주소 없음")}
+          </span>
           <button
             type="button"
             className="wallet-icon-button"
@@ -185,9 +189,14 @@ export function DepositFlow({ variant = "product" }: { variant?: "lab" | "produc
             />
             <p className="wallet-helper">거래소 앱에서 QR을 찍어도 돼요</p>
           </>
+        ) : isLoading ? (
+          <div className="sk-stack" style={{ alignItems: "center", gap: 12 }} aria-busy="true" aria-label="불러오는 중">
+            <Skeleton width={112} height={112} radius={12} />
+            <Skeleton width={160} height={13} />
+          </div>
         ) : (
           <p className="wallet-helper" role="status">
-            {isLoading ? "입금 주소를 준비하고 있어요." : "입금 주소를 확인하지 못했어요."}
+            입금 주소를 확인하지 못했어요.
           </p>
         )}
       </section>

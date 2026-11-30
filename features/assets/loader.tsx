@@ -1,11 +1,10 @@
-export default function AssetLoader() {
-  return (
-    <div className="wallet-centered-status" role="status" aria-label="불러오는 중">
-      <span className="assets-loader" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </span>
-    </div>
-  );
+import PageSkeleton, { type PageSkeletonKind } from "@/features/loading/PageSkeleton";
+
+type AssetLoaderProps = {
+  kind?: PageSkeletonKind;
+};
+
+/** @deprecated Prefer PageSkeleton with an explicit kind. Kept for existing imports. */
+export default function AssetLoader({ kind = "assets-token" }: AssetLoaderProps = {}) {
+  return <PageSkeleton kind={kind} />;
 }

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { formatUnits } from "viem";
-import AssetLoader from "@/features/assets/loader";
+import PageSkeleton from "@/features/loading/PageSkeleton";
 import {
   activityTitle,
   amountParts,
@@ -56,7 +56,7 @@ export default function ProductTransactionDetailPage({ params }: { params: Promi
   const current = snapshot?.id === id ? snapshot : null;
   const failed = current?.failed === true;
   const transaction = current && !current.failed ? current.transaction : null;
-  if (!failed && !transaction) return <AssetLoader />;
+  if (!failed && !transaction) return <PageSkeleton kind="transaction-detail" />;
 
   const amounts = transaction ? amountParts(transaction) : null;
   const fee =

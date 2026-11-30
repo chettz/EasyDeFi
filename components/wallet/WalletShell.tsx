@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import LoginFlow from "@/features/auth/LoginFlow";
+import PageSkeleton from "@/features/loading/PageSkeleton";
 import BottomTabBar from "./BottomTabBar";
 
 const LOGIN_INTENT_KEY = "easydefi.login-intent";
@@ -84,9 +85,7 @@ export default function WalletShell({ children }: { children: React.ReactNode })
       </header>
       <div className="wallet-content">
         {!ready ? (
-          <p className="wallet-centered-status" role="status">
-            지갑을 준비하고 있어요.
-          </p>
+          <PageSkeleton kind={isProductHome ? "home" : "generic"} />
         ) : showFlow ? (
           <LoginFlow intent={intent} onClose={closeIntent} onChoose={openIntent} />
         ) : !authenticated && !isProductHome ? (

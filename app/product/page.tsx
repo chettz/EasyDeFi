@@ -11,6 +11,8 @@ import {
   statusClass,
   statusLabel,
 } from "@/features/transactions/display";
+import { Skeleton } from "@/components/ui/Skeleton";
+import PageSkeleton from "@/features/loading/PageSkeleton";
 import { useHomePortfolio, type HomeState } from "@/hooks/useHomePortfolio";
 import { useRecentTransactions } from "@/hooks/useRecentTransactions";
 
@@ -66,13 +68,7 @@ export default function ProductHome() {
   const { transactions, loading: txLoading, failed: txFailed } = useRecentTransactions();
 
   if (loading) {
-    return (
-      <main className="wallet-page product-home">
-        <p className="wallet-centered-status" role="status">
-          확인 중
-        </p>
-      </main>
-    );
+    return <PageSkeleton kind="home" />;
   }
 
   const copy = stateCopy(state, wallet, earnTotal, apy);
@@ -147,7 +143,21 @@ export default function ProductHome() {
           ) : null}
         </div>
         {txLoading ? (
-          <p className="home-card-meta">확인 중</p>
+          <div className="sk-tx-list" aria-busy="true" aria-label="불러오는 중">
+            {Array.from({ length: 4 }, (_, index) => (
+              <div key={index} className="sk-tx-row">
+                <Skeleton className="sk-circle" width={32} height={32} radius={999} />
+                <span className="sk-stack sk-stack-grow">
+                  <Skeleton width="42%" height={15} />
+                  <Skeleton width="28%" height={12} />
+                </span>
+                <span className="sk-stack sk-stack-end">
+                  <Skeleton width={88} height={15} />
+                  <Skeleton width={56} height={12} />
+                </span>
+              </div>
+            ))}
+          </div>
         ) : transactions.length === 0 ? (
           <p className="home-card-meta">{txFailed ? "거래내역을 불러오지 못했어요." : "아직 거래가 없어요."}</p>
         ) : (

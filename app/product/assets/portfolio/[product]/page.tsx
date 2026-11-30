@@ -15,6 +15,7 @@ import {
   type PortfolioProduct,
   type PositionHistory,
 } from "@/lib/portfolio/position-history";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { ProductMark } from "@/features/assets/marks";
 
 const STEAKHOUSE_PRIME_USDC = "0xbeef0e0834849aCC03f0089F01f4F1Eeb06873C9";
@@ -194,15 +195,16 @@ export default function ProductPortfolioPage({ params }: { params: Promise<{ pro
   const failed = Boolean(product && authenticated && !isLoading && !owner) || current?.failed === true;
   const history = current && !current.failed ? current.history : null;
   const latest = history?.points.at(-1)?.value;
+  const chartPending = !failed && !history;
   const chartLabel = failed
     ? "조회 실패"
     : !history
-      ? "확인 중"
+      ? null
       : history.points.length === 0
         ? "표시할 기록이 없어요."
         : formatAssetUsd(latest ?? 0);
-  const deposited = failed ? "조회 실패" : history ? formatUsdc(history.deposited, "keep", 6) : "확인 중";
-  const interest = failed ? "조회 실패" : history ? formatUsdc(history.interest, "plus", 6) : "확인 중";
+  const deposited = failed ? "조회 실패" : history ? formatUsdc(history.deposited, "keep", 6) : null;
+  const interest = failed ? "조회 실패" : history ? formatUsdc(history.interest, "plus", 6) : null;
   const interestPositive = !failed && history !== null && history.interest > 0;
 
   return (
@@ -219,7 +221,7 @@ export default function ProductPortfolioPage({ params }: { params: Promise<{ pro
       </div>
       <section className="assets-chart-block" aria-label="평가액">
         <div className="assets-chart-head">
-          <strong>{chartLabel}</strong>
+          <strong>{chartPending ? <Skeleton className="sk-inline" width={120} height={24} radius={6} /> : chartLabel}</strong>
           <div className="assets-menu" ref={periodRef}>
             <button
               type="button"
@@ -253,6 +255,7 @@ export default function ProductPortfolioPage({ params }: { params: Promise<{ pro
             ) : null}
           </div>
         </div>
+        {chartPending ? <Skeleton className="sk-chart" width="100%" height={104} radius={12} /> : null}
         {!failed && history && history.points.length > 0 ? <ValueChart history={history} period={period} /> : null}
       </section>
       <section className="assets-info">
@@ -260,15 +263,17 @@ export default function ProductPortfolioPage({ params }: { params: Promise<{ pro
         <dl>
           <div>
             <dt>투입 수량</dt>
-            <dd>{deposited}</dd>
+            <dd>{deposited ?? <Skeleton className="sk-inline" width={88} height={16} />}</dd>
           </div>
           <div>
             <dt>누적 이자</dt>
-            <dd className={interestPositive ? "assets-interest" : undefined}>{interest}</dd>
+            <dd className={interestPositive ? "assets-interest" : undefined}>
+              {interest ?? <Skeleton className="sk-inline" width={72} height={16} />}
+            </dd>
           </div>
           <div>
             <dt>공급 연수익률</dt>
-            <dd>{apy ?? "확인 중"}</dd>
+            <dd>{apy ?? <Skeleton className="sk-inline" width={56} height={16} />}</dd>
           </div>
         </dl>
       </section>

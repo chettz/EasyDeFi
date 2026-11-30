@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { usePaymentPin } from "@/features/payment-pin/PaymentPinProvider";
 import { useDepositAccounts } from "@/hooks/useDepositAccounts";
 
@@ -98,7 +99,9 @@ export default function ProductWalletPage() {
         <h2>계정</h2>
         <div className="wallet-settings-row">
           <span>로그인 계정</span>
-          <span className="wallet-settings-value">{user ? loginAccount(user) : "확인 중"}</span>
+          <span className="wallet-settings-value">
+            {user ? loginAccount(user) : <Skeleton className="sk-inline" width={96} height={14} />}
+          </span>
         </div>
         <Link href="/product/wallet/account" className="wallet-settings-row">
           <span>내 지갑 주소</span>
@@ -109,7 +112,13 @@ export default function ProductWalletPage() {
         <Link href="/product/wallet/payment-pin" className="wallet-settings-row">
           <span>결제 비밀번호</span>
           <span className="wallet-settings-value">
-            {paymentPin.enabled === null ? "확인 중" : paymentPin.enabled ? "사용 중 ›" : "꺼짐 ›"}
+            {paymentPin.enabled === null ? (
+              <Skeleton className="sk-inline" width={64} height={14} />
+            ) : paymentPin.enabled ? (
+              "사용 중 ›"
+            ) : (
+              "꺼짐 ›"
+            )}
           </span>
         </Link>
         <button

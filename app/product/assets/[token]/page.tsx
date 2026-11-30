@@ -7,8 +7,8 @@ import { getDepositAddress } from "@/lib/deposit/deposit-address";
 import { ASSET_MAINNETS, TOKEN_NETWORKS, type DepositNetwork, type DepositToken } from "@/lib/deposit/networks";
 import { getDepositTokenBalance } from "@/lib/withdraw/token-balance";
 import { asUsd, formatQuantity, formatUsd, networkLabel } from "@/features/assets/format";
-import AssetLoader from "@/features/assets/loader";
 import { NetworkMark, TokenMark } from "@/features/assets/marks";
+import PageSkeleton from "@/features/loading/PageSkeleton";
 
 function isToken(value: string): value is DepositToken {
   return value === "USDC" || value === "USDT";
@@ -48,7 +48,7 @@ export default function ProductTokenAssetsPage({ params }: { params: Promise<{ t
       </main>
     );
   }
-  if (isLoading || rows === null) return <AssetLoader />;
+  if (isLoading || rows === null) return <PageSkeleton kind="assets-token" />;
 
   const known = rows.flatMap((row) => (row.amount === undefined ? [] : [row.amount]));
   const total = known.reduce((sum, amount) => sum + amount, BigInt(0));

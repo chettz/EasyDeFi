@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { ChoiceMark } from "@/features/deposit/choice-mark";
 import { useDepositAccounts } from "@/hooks/useDepositAccounts";
 import { getDepositAddress } from "@/lib/deposit/deposit-address";
@@ -65,7 +66,7 @@ export default function ProductWalletAccountPage() {
       <section className="wallet-settings-list">
         {CHAINS.map((network) => {
           const address = authenticated ? getDepositAddress(network, accounts) : undefined;
-          const value = address ?? (failed ? "주소를 불러오지 못했습니다." : waiting ? "확인 중" : "주소 없음");
+          const value = address ?? (failed ? "주소를 불러오지 못했습니다." : waiting ? null : "주소 없음");
           return (
             <div key={network} className="wallet-settings-row">
               <span className="wallet-settings-network">
@@ -73,7 +74,7 @@ export default function ProductWalletAccountPage() {
                 {depositNetworkLabel(network)}
               </span>
               <span className="wallet-settings-value wallet-settings-address">
-                <span>{value}</span>
+                <span>{value ?? <Skeleton className="sk-inline" width="70%" height={14} />}</span>
                 {address && (
                   <button type="button" className="wallet-icon-button wallet-settings-copy" aria-label="주소 복사" onClick={() => void onCopy(address)}>
                     <svg viewBox="0 0 20 20" aria-hidden="true">

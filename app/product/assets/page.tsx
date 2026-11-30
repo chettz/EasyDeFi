@@ -13,6 +13,7 @@ import { sumKnownBalances } from "@/lib/withdraw/sum-balances";
 import { getDepositTokenBalance } from "@/lib/withdraw/token-balance";
 import { ProductMark, TokenMark } from "@/features/assets/marks";
 import { asUsd, formatQuantity, formatTotal, formatUsd, type AssetRates, type AssetUnit } from "@/features/assets/format";
+import PageSkeleton from "@/features/loading/PageSkeleton";
 
 const tokens = ["USDC", "USDT"] as const satisfies readonly DepositToken[];
 const units = ["USD", "BTC", "KRW"] as const satisfies readonly AssetUnit[];
@@ -96,7 +97,7 @@ export default function ProductAssetsPage() {
   }, [accounts, isLoading]);
 
   if (isLoading || holdings === null || positions === null) {
-    return <p className="wallet-centered-status">확인 중</p>;
+    return <PageSkeleton kind="assets" />;
   }
 
   const total = [...holdings, ...positions].reduce((sum, item) => sum + asUsd(item.amount), 0);
