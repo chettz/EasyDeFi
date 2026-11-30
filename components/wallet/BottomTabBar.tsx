@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
 type Tab = {
   label: string;
@@ -45,38 +45,82 @@ function isActive(tab: Tab, pathname: string) {
 export default function BottomTabBar() {
   const pathname = usePathname();
   const index = Math.max(0, tabs.findIndex((tab) => isActive(tab, pathname)));
-  const [shown, setShown] = useState(index);
+  const barRef = useRef<HTMLElement>(null);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
+  const [highlight, setHighlight] = useState({ x: 0, w: 0 });
+  const [popIndex, setPopIndex] = useState(index);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setShown(index));
-    return () => cancelAnimationFrame(frame);
+    setPopIndex(index);
   }, [index]);
+
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    const item = itemRefs.current[index];
+    if (!bar || !item) return;
+
+    const update = () => {
+      setHighlight({ x: item.offsetLeft, w: item.offsetWidth });
+    };
+
+    update();
+    const frame = requestAnimationFrame(update);
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    observer?.observe(bar);
+    observer?.observe(item);
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [index, pathname]);
 
   return (
     <nav
+      ref={barRef}
       className="wallet-tabbar"
       aria-label="주요 메뉴"
-      style={{ "--tab-index": shown } as CSSProperties}
+      style={
+        {
+          "--hl-x": `${highlight.x}px`,
+          "--hl-w": `${highlight.w}px`,
+        } as CSSProperties
+      }
     >
+      {/* Figma progressive background blur: start 0 (top) → end 7 (bottom) */}
+      <span className="wallet-tabbar-frost" aria-hidden="true">
+        <span className="wallet-tabbar-frost-1" />
+        <span className="wallet-tabbar-frost-2" />
+        <span className="wallet-tabbar-frost-3" />
+        <span className="wallet-tabbar-frost-4" />
+      </span>
+      <span className="wallet-tabbar-fill" aria-hidden="true" />
       <span className="wallet-tabbar-pill" aria-hidden="true" />
-      {tabs.map((tab) => {
+      {tabs.map((tab, tabIndex) => {
         const active = isActive(tab, pathname);
         const content = (
           <>
             <Image
+              className={popIndex === tabIndex ? "is-pop" : undefined}
               src={active ? (tab.activeIcon ?? tab.icon) : tab.icon}
               alt=""
               width={22}
               height={22}
               aria-hidden
             />
-            <span>{tab.label}</span>
+            <span className="wallet-tab-label">{tab.label}</span>
           </>
         );
+
+        const setRef = (node: HTMLElement | null) => {
+          itemRefs.current[tabIndex] = node;
+        };
 
         return tab.href ? (
           <Link
             key={tab.label}
+            ref={setRef}
             href={tab.href}
             className="wallet-tab"
             aria-current={active ? "page" : undefined}
@@ -86,6 +130,7 @@ export default function BottomTabBar() {
         ) : (
           <button
             key={tab.label}
+            ref={setRef}
             type="button"
             className="wallet-tab"
             aria-label={`${tab.label} (준비 중)`}

@@ -132,11 +132,11 @@ export default function ProductWalletPage() {
         <h2>약관 · 정책</h2>
         <Link href="/product/wallet/legal/terms" className="wallet-settings-row">
           <span>이용약관</span>
-          <span className="wallet-settings-value">v1.2 ›</span>
+          <span className="wallet-settings-value">v1.3 ›</span>
         </Link>
         <Link href="/product/wallet/legal/privacy" className="wallet-settings-row">
           <span>개인정보 처리방침</span>
-          <span className="wallet-settings-value">v1.2 ›</span>
+          <span className="wallet-settings-value">v1.3 ›</span>
         </Link>
         <Link href="/product/wallet/legal/risk" className="wallet-settings-row">
           <span>위험 고지</span>
@@ -153,7 +153,7 @@ export default function ProductWalletPage() {
         </button>
       </section>
 
-      <p className="wallet-settings-footnote">이용약관 v1.2 · 앱 버전 0.1</p>
+      <p className="wallet-settings-footnote">이용약관 v1.3 · 앱 버전 0.1</p>
       {shell ? createPortal(exportDialog, shell) : null}
     </main>
   );

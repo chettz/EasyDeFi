@@ -1,10 +1,18 @@
 "use client";
 
-import { usePrivy } from "@privy-io/react-auth";
 import Image from "next/image";
 import Link from "next/link";
 import { formatUnits } from "viem";
-import { useUsdcPortfolioBalance } from "@/hooks/useUsdcPortfolioBalance";
+import {
+  activityIcon,
+  activityTitle,
+  amountParts,
+  listDate,
+  statusClass,
+  statusLabel,
+} from "@/features/transactions/display";
+import { useHomePortfolio, type HomeState } from "@/hooks/useHomePortfolio";
+import { useRecentTransactions } from "@/hooks/useRecentTransactions";
 
 function displayUsdc(value: bigint) {
   const [whole, fraction = ""] = formatUnits(value, 6).split(".");
@@ -12,76 +20,170 @@ function displayUsdc(value: bigint) {
   return `${grouped}.${fraction.padEnd(2, "0").slice(0, 2)}`;
 }
 
-const actions = [
-  { href: "/product/deposit", label: "넣기", icon: "down" },
-  { href: "/product/withdraw", label: "출금", icon: "up" },
-  { href: "/product/earn", label: "예치", icon: "earn" },
-] as const;
+function parseApyPercent(apy: string | null) {
+  if (!apy) return null;
+  const matched = apy.match(/[\d.]+/);
+  if (!matched) return null;
+  const value = Number(matched[0]);
+  return Number.isFinite(value) ? value : null;
+}
 
-function ActionIcon({ name }: { name: (typeof actions)[number]["icon"] }) {
-  if (name === "down") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden>
-        <path d="M12 5v11M7.5 12.5 12 17l4.5-4.5" />
-      </svg>
-    );
+function estimatedAnnualInterest(amount: bigint, apy: string | null) {
+  const percent = parseApyPercent(apy);
+  if (percent === null) return null;
+  const yearly = Number(formatUnits(amount, 6)) * (percent / 100);
+  return displayUsdc(BigInt(Math.round(yearly * 1e6)));
+}
+
+function stateCopy(state: HomeState, wallet: bigint, earnTotal: bigint, apy: string | null) {
+  if (state === "empty") {
+    return {
+      subtitle: "아직 넣어 둔 돈이 없어요.",
+      cta: "USDC 넣기",
+      href: "/product/deposit",
+      hint: "넣은 뒤 Aave 같은 상품에 예치하면 이자를 받을 수 있어요.",
+    };
   }
-  if (name === "up") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden>
-        <path d="M12 19V8M7.5 11.5 12 7l4.5 4.5" />
-      </svg>
-    );
+  if (state === "funded") {
+    return {
+      subtitle: "지갑에만 있어요 · 예치 0",
+      cta: apy ? `예치해서 이자 받기 · APY ${apy}` : "예치해서 이자 받기",
+      href: "/product/earn/aave",
+      hint: "지갑에 둔 USDC는 이자가 붙지 않아요.",
+    };
   }
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <path d="M5 16.5 10 11l3.2 3.2L19 8" />
-    </svg>
-  );
+  return {
+    subtitle: `지갑 ${displayUsdc(wallet)} · 예치 ${displayUsdc(earnTotal)}`,
+    cta: "예치 현황 보기",
+    href: "/product/assets",
+    hint: null as string | null,
+  };
 }
 
 export default function ProductHome() {
-  const { authenticated } = usePrivy();
-  const { mainnetTotal, loading, failed } = useUsdcPortfolioBalance();
-  const amount = !authenticated ? "0.00" : loading ? null : displayUsdc(mainnetTotal ?? BigInt(0));
+  const { authenticated, loading, failed, state, wallet, earnTotal, total, positions, apy, apyByProduct } =
+    useHomePortfolio();
+  const { transactions, loading: txLoading, failed: txFailed } = useRecentTransactions();
+
+  if (loading) {
+    return (
+      <main className="wallet-page product-home">
+        <p className="wallet-centered-status" role="status">
+          확인 중
+        </p>
+      </main>
+    );
+  }
+
+  const copy = stateCopy(state, wallet, earnTotal, apy);
+  const primary = [...positions].sort((a, b) => (a.amount === b.amount ? 0 : a.amount > b.amount ? -1 : 1))[0] ?? null;
+  const primaryApy = primary ? (apyByProduct[primary.id] ?? null) : apy;
+  const apyLabel = (value: string | null) => (value ? `APY ${value}` : null);
+  const yearly = primary ? estimatedAnnualInterest(primary.amount, primaryApy) : null;
+  const ctaHref =
+    state === "earning" && primary ? `/product/assets/portfolio/${primary.id}` : copy.href;
+  const showTxAll = authenticated && (state !== "empty" || transactions.length > 0);
 
   return (
     <main className="wallet-page product-home">
-      <section className="home-balance" aria-live="polite">
-        <p>총 잔액</p>
-        <h1 className={amount ? undefined : "is-pending"}>{amount ?? "확인 중"}</h1>
-        {amount ? <span>USDC</span> : null}
-        {!authenticated && <small>로그인하면 자산이 보여요</small>}
-      </section>
-
-      <nav className="home-actions" aria-label="빠른 실행">
-        {actions.map((action) => (
-          <Link key={action.href} href={action.href}>
-            <span className="home-action-icon">
-              <ActionIcon name={action.icon} />
-            </span>
-            {action.label}
+      <section className="home-hero" aria-live="polite">
+        <p>총 자산</p>
+        <h1>
+          {displayUsdc(total)} <span>USDC</span>
+        </h1>
+        <small>{!authenticated ? "로그인하면 자산이 보여요" : copy.subtitle}</small>
+        {authenticated ? (
+          <Link href={ctaHref} className="home-cta">
+            {copy.cta}
           </Link>
-        ))}
-      </nav>
-
-      <section className="home-holdings">
-        <h2>자산</h2>
-        <Link href="/product/assets" className="home-holding">
-          <Image src="/figma/usdc-logo.svg" alt="" width={40} height={40} />
-          <span>
-            <strong>USDC</strong>
-            <small>스테이블코인</small>
-          </span>
-          <b>{amount ?? "확인 중"}</b>
-        </Link>
+        ) : (
+          <Link href="/product/deposit" className="home-cta">
+            USDC 넣기
+          </Link>
+        )}
+        {copy.hint ? <p className="home-hint">{copy.hint}</p> : null}
       </section>
 
-      {authenticated && failed && (
-        <p className="wallet-alert" role="alert">
-          일부 메인넷 잔액을 확인하지 못했어요.
-        </p>
+      {state === "earning" && primary ? (
+        <section className="home-card" aria-label="예치 요약">
+          <div className="home-card-row">
+            <strong>{primary.name}</strong>
+            {apyLabel(primaryApy) ? <span className="home-card-apy">{apyLabel(primaryApy)}</span> : null}
+          </div>
+          {yearly ? <p className="home-card-meta">예상 연 이자 약 {yearly} USDC</p> : null}
+          <p className="home-card-amount">내 예치 {displayUsdc(primary.amount)} USDC</p>
+          <Link href={`/product/assets/portfolio/${primary.id}`} className="home-card-link">
+            상세 보기
+          </Link>
+        </section>
+      ) : state === "funded" ? (
+        <section className="home-card" aria-label="예치 요약">
+          <strong>아직 예치한 상품이 없어요</strong>
+          <p className="home-card-meta">Aave Base USDC로 이자를 받아보세요.</p>
+          <Link href="/product/earn/aave" className="home-card-link">
+            상품 보기
+          </Link>
+        </section>
+      ) : (
+        <section className="home-card" aria-label="예치 요약">
+          <div className="home-card-row">
+            <strong>Aave Base USDC</strong>
+            {apyLabel(apy) ? <span className="home-card-apy">{apyLabel(apy)}</span> : null}
+          </div>
+          <p className="home-card-meta">내 예치액 —</p>
+          <Link href="/product/earn/aave" className="home-card-link">
+            상품 보기
+          </Link>
+        </section>
       )}
+
+      <section className="home-card home-tx" aria-label="최근 거래">
+        <div className="home-card-row">
+          <strong>최근 거래</strong>
+          {showTxAll ? (
+            <Link href="/product/transactions" className="home-card-link">
+              전체 보기
+            </Link>
+          ) : null}
+        </div>
+        {txLoading ? (
+          <p className="home-card-meta">확인 중</p>
+        ) : transactions.length === 0 ? (
+          <p className="home-card-meta">{txFailed ? "거래내역을 불러오지 못했어요." : "아직 거래가 없어요."}</p>
+        ) : (
+          <div className="tx-list home-tx-list">
+            {transactions.map((transaction) => {
+              const amounts = amountParts(transaction);
+              return (
+                <Link key={transaction.id} href={`/product/transactions/${transaction.id}`}>
+                  <span className="tx-icon">
+                    <Image src={activityIcon(transaction.type)} alt="" width={16} height={16} />
+                  </span>
+                  <span className="tx-copy">
+                    <strong>{activityTitle(transaction.type, transaction.token_symbol)}</strong>
+                    <span>
+                      <small>{listDate(transaction.occurred_at, transaction.status)}</small>
+                      {transaction.status !== "CONFIRMED" ? (
+                        <small className={statusClass(transaction.status)}>{statusLabel(transaction.status)}</small>
+                      ) : null}
+                    </span>
+                  </span>
+                  <span className={amounts.incoming ? "tx-money tx-money-in" : "tx-money"}>
+                    <b>{amounts.amount}</b>
+                    <small>{amounts.usd}</small>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {authenticated && failed ? (
+        <p className="wallet-alert" role="alert">
+          일부 잔액을 확인하지 못했어요.
+        </p>
+      ) : null}
     </main>
   );
 }
