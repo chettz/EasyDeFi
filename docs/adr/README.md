@@ -10,6 +10,7 @@
 | [0003](0003-server-checked-payment-pin.md) | 서버에서 확인하는 결제 비밀번호와 5회 실패 잠금 | 제안됨 |
 | [0004](0004-defer-eip7702-for-external-wallets.md) | 외부 지갑의 EIP-7702 적용 보류 | 제안됨 |
 | [0005](0005-deposit-detection-webhook-and-cron.md) | Alchemy 웹훅과 cron 보완으로 입금 감지 | 제안됨 |
+| [0006](0006-lifi-bridge-and-swap-aggregator.md) | LI.FI로 브릿지·스왑(체인 간 전환) 연동 | 제안됨 |
 
 상태는 `제안됨`, `승인됨`, `폐기됨`, `NNNN으로 대체됨` 중 하나
 
