@@ -4,10 +4,14 @@ import { useWidgetEvents, WidgetEvent, type FormFieldChanged } from "@lifi/widge
 import { useEffect } from "react";
 
 type LifiDestinationSyncProps = {
-  onDestinationChange?: (next: { toChainId?: number; toToken?: string }) => void;
+  onDestinationChange?: (next: {
+    fromChainId?: number;
+    toChainId?: number;
+    toToken?: string;
+  }) => void;
 };
 
-/** Widget 폼의 도착 체인·토큰 변경을 상위에 전달 (D5) */
+/** Widget 폼의 출발·도착 체인·토큰 변경을 상위에 전달 */
 export function LifiDestinationSync({ onDestinationChange }: LifiDestinationSyncProps) {
   const widgetEvents = useWidgetEvents();
 
@@ -16,6 +20,9 @@ export function LifiDestinationSync({ onDestinationChange }: LifiDestinationSync
 
     const onField = (change?: FormFieldChanged) => {
       if (!change) return;
+      if (change.fieldName === "fromChain" && typeof change.newValue === "number") {
+        onDestinationChange({ fromChainId: change.newValue });
+      }
       if (change.fieldName === "toChain" && typeof change.newValue === "number") {
         onDestinationChange({ toChainId: change.newValue });
       }

@@ -12,22 +12,29 @@ import { buildLifiWidgetConfig } from "@/lib/lifi/widget-config";
 import { ClientOnly } from "./ClientOnly";
 import { LifiDestinationSync } from "./LifiDestinationSync";
 import { LifiExecutionStatus } from "./LifiExecutionStatus";
+import { LifiSuppressScaWarning } from "./LifiSuppressScaWarning";
 
 type LifiBridgeSwapWidgetProps = {
   toAddress?: string;
+  toAddressName?: string;
   toAddressChainType?: ChainType;
   /** PIN 게이트 실패 메시지를 상위에 전달 */
   onPinError?: (message: string) => void;
   /** 거래내역·status 폴링용 Privy access token */
   getAccessToken?: () => Promise<string | null>;
   depositHref?: string;
-  onDestinationChange?: (next: { toChainId?: number; toToken?: string }) => void;
+  onDestinationChange?: (next: {
+    fromChainId?: number;
+    toChainId?: number;
+    toToken?: string;
+  }) => void;
 };
 
 const PIN_SESSION_MS = 55_000;
 
 export function LifiBridgeSwapWidget({
   toAddress,
+  toAddressName,
   toAddressChainType,
   onPinError,
   getAccessToken,
@@ -81,16 +88,18 @@ export function LifiBridgeSwapWidget({
     () =>
       buildLifiWidgetConfig({
         toAddress,
+        toAddressName,
         toAddressChainType,
         beforeTransaction,
       }),
-    [toAddress, toAddressChainType, beforeTransaction],
+    [toAddress, toAddressName, toAddressChainType, beforeTransaction],
   );
 
   return (
     <ClientOnly fallback={<WidgetSkeleton config={config} />}>
       <div className="lifi-widget-embed">
         <LifiDestinationSync onDestinationChange={onDestinationChange} />
+        <LifiSuppressScaWarning />
         <LifiExecutionStatus getAccessToken={getAccessToken} depositHref={depositHref} />
         <LiFiWidget integrator={config.integrator} config={config} />
       </div>

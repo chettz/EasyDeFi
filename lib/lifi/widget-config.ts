@@ -9,7 +9,9 @@ import { SolanaProvider } from "@lifi/widget-provider-solana";
 import {
   LIFI_DEFAULT_DESTINATION,
   LIFI_DESTINATION_ALLOWLIST,
+  LIFI_KAIA_USDT,
   LIFI_SOURCE_ALLOWLIST,
+  LIFI_CHAIN,
   isLifiSolanaChainId,
   listDestinationTokenRefs,
   listSourceTokenRefs,
@@ -55,6 +57,12 @@ export function buildLifiWidgetConfig(options: BuildLifiWidgetConfigOptions = {}
         button: {
           exchange: "바꾸기",
         },
+        // Kernel 카운터팩추얼(미배포)은 EasyDeFi에서 정상 — Widget SCA 경고 문구 비움
+        warning: {
+          message: {
+            accountNotDeployedMessage: "\u200B",
+          },
+        },
       },
       en: {
         header: {
@@ -62,6 +70,11 @@ export function buildLifiWidgetConfig(options: BuildLifiWidgetConfigOptions = {}
         },
         button: {
           exchange: "바꾸기",
+        },
+        warning: {
+          message: {
+            accountNotDeployedMessage: "\u200B",
+          },
         },
       },
     },
@@ -102,6 +115,16 @@ export function buildLifiWidgetConfig(options: BuildLifiWidgetConfigOptions = {}
     tokens: {
       from: { allow: fromTokens },
       to: { allow: toTokens },
+      include: [
+        {
+          chainId: LIFI_CHAIN.kaia,
+          address: LIFI_KAIA_USDT.address,
+          symbol: LIFI_KAIA_USDT.symbol,
+          decimals: LIFI_KAIA_USDT.decimals,
+          name: LIFI_KAIA_USDT.name,
+          priceUSD: "1",
+        },
+      ],
       featured: [
         {
           chainId: LIFI_DEFAULT_DESTINATION.chainId,
@@ -109,6 +132,13 @@ export function buildLifiWidgetConfig(options: BuildLifiWidgetConfigOptions = {}
           symbol: LIFI_DEFAULT_DESTINATION.tokenSymbol,
           decimals: LIFI_DEFAULT_DESTINATION.decimals,
           name: "USD Coin",
+        },
+        {
+          chainId: LIFI_CHAIN.kaia,
+          address: LIFI_KAIA_USDT.address,
+          symbol: LIFI_KAIA_USDT.symbol,
+          decimals: LIFI_KAIA_USDT.decimals,
+          name: LIFI_KAIA_USDT.name,
         },
       ],
     },

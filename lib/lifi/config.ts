@@ -23,6 +23,16 @@ export type LifiChainKey = keyof typeof LIFI_CHAIN;
 const ZERO = "0x0000000000000000000000000000000000000000";
 /** LI.FI Solana native SOL mint */
 const SOL_NATIVE = "11111111111111111111111111111111";
+/**
+ * LI.FI Kaia USDT — 입금용 TOKEN_CONTRACTS(카이아) 주소와 다름.
+ * Widget/라우트는 LI.FI 토큰 목록 주소(`0x9025…`)를 써야 목록에 뜬다.
+ */
+export const LIFI_KAIA_USDT = {
+  symbol: "USDT" as const,
+  address: "0x9025095263d1E548dc890A7589A4C78038aC40ab",
+  decimals: 6,
+  name: "USDT",
+};
 
 function eth() {
   return { symbol: "ETH" as const, address: ZERO, decimals: 18 };
@@ -44,6 +54,10 @@ function usdc(network: Parameters<typeof getTokenContract>[1]) {
 function usdt(network: Parameters<typeof getTokenContract>[1]) {
   const token = getTokenContract("USDT", network)!;
   return { symbol: "USDT" as const, address: token.address, decimals: token.decimals };
+}
+
+export function isLifiKaiaChainId(chainId: number) {
+  return chainId === LIFI_CHAIN.kaia;
 }
 
 function sameAddress(a: string, b: string) {
@@ -72,7 +86,7 @@ export const LIFI_SOURCE_ALLOWLIST = [
     key: "kaia",
     label: "Kaia",
     chainId: LIFI_CHAIN.kaia,
-    tokens: [usdt("카이아"), kaiaNative()],
+    tokens: [LIFI_KAIA_USDT, kaiaNative()],
   },
   {
     key: "arc",
@@ -129,7 +143,7 @@ export const LIFI_DESTINATION_ALLOWLIST = [
     label: "Kaia",
     chainId: LIFI_CHAIN.kaia,
     recommended: false as const,
-    tokens: [usdt("카이아"), kaiaNative()],
+    tokens: [LIFI_KAIA_USDT, kaiaNative()],
   },
   {
     key: "arc",
@@ -198,11 +212,11 @@ export const LIFI_MIN_DESTINATION_HINTS: Record<
 
 export const LIFI_GAS_GUIDANCE = {
   source:
-    "바꾸기는 EasyDeFi 스마트지갑(Kernel)에서 나갑니다. 서명은 Privy embedded EOA가 하고, 가스는 가능하면 USDC Paymaster(Pimlico)로 냅니다. Solana 출발은 Privy Solana 지갑을 씁니다.",
+    "바꾸기는 기본적으로 EasyDeFi 스마트지갑(Kernel)에서 나갑니다. Kaia 출발·도착은 Privy embedded EOA 주소를 씁니다. 가스는 가능하면 USDC Paymaster(Pimlico)로 냅니다.",
   destination:
     "도착 체인·토큰에 따라 브릿지 수수료가 달라집니다. 견적 카드의 가스·수수료를 확인하세요.",
   paymasterNote:
-    "EVM 출발은 Paymaster용 USDC가 필요할 수 있습니다. Kaia·Arc·Solana 실행은 라우트·지갑에 따라 제한될 수 있습니다.",
+    "EVM(Eth/Base) 출발은 Paymaster용 USDC가 필요할 수 있습니다. Kaia는 EOA·네이티브 가스, Arc·Solana는 라우트·지갑에 따라 제한될 수 있습니다.",
 } as const;
 
 export function getLifiIntegrator() {
