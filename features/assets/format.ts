@@ -10,6 +10,11 @@ const networkLabels: Partial<Record<DepositNetwork, string>> = {
   이더리움: "Ethereum",
   아크: "Arc",
   솔라나: "Solana",
+  sepolia: "Sepolia",
+  baseSepolia: "Base Sepolia",
+  arcTestnet: "Arc Testnet",
+  Devnet: "Solana Devnet",
+  kaiaKairos: "Kairos",
 };
 
 export function asUsd(amount: bigint) {

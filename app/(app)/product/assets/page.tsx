@@ -6,23 +6,40 @@ import { useEffect, useRef, useState } from "react";
 import { useDepositAccounts } from "@/hooks/useDepositAccounts";
 import { getBaseUsdcWithdrawable } from "@/lib/aave/supply-base-usdc";
 import { getDepositAddress } from "@/lib/deposit/deposit-address";
-import { ASSET_MAINNETS, TOKEN_NETWORKS, type DepositToken } from "@/lib/deposit/networks";
+import {
+  ASSET_BALANCE_NETWORKS,
+  ASSET_MAINNETS,
+  ASSET_TESTNETS,
+  TOKEN_NETWORKS,
+  type DepositNetwork,
+  type DepositToken,
+} from "@/lib/deposit/networks";
 import { getMorphoVaultV2Assets } from "@/lib/morpho/vault-v2-assets";
 import { PORTFOLIO_PRODUCTS, type PortfolioProduct } from "@/lib/portfolio/position-history";
 import { sumKnownBalances } from "@/lib/withdraw/sum-balances";
 import { getDepositTokenBalance } from "@/lib/withdraw/token-balance";
 import { ProductMark, TokenMark } from "@/features/assets/marks";
-import { asUsd, formatQuantity, formatTotal, formatUsd, type AssetRates, type AssetUnit } from "@/features/assets/format";
+import {
+  asUsd,
+  formatQuantity,
+  formatTotal,
+  formatUsd,
+  networkLabel,
+  type AssetRates,
+  type AssetUnit,
+} from "@/features/assets/format";
 import PageSkeleton from "@/features/loading/PageSkeleton";
 
 const tokens = ["USDC", "USDT"] as const satisfies readonly DepositToken[];
 const units = ["USD", "BTC", "KRW"] as const satisfies readonly AssetUnit[];
 
 type Position = { id: PortfolioProduct; name: string; amount: bigint };
+type TestnetHolding = { token: DepositToken; network: DepositNetwork; amount: bigint };
 
 export default function ProductAssetsPage() {
   const { accounts, isLoading } = useDepositAccounts();
   const [holdings, setHoldings] = useState<{ token: DepositToken; amount: bigint }[] | null>(null);
+  const [testnetHoldings, setTestnetHoldings] = useState<TestnetHolding[] | null>(null);
   const [positions, setPositions] = useState<Position[] | null>(null);
   const [unit, setUnit] = useState<AssetUnit>("USD");
   const [rates, setRates] = useState<AssetRates | null>(null);
@@ -59,7 +76,7 @@ export default function ProductAssetsPage() {
     let cancelled = false;
     const base = getDepositAddress("base", accounts);
 
-    async function loadToken(token: DepositToken) {
+    async function loadMainnetToken(token: DepositToken) {
       const networks = TOKEN_NETWORKS[token].filter((network) => ASSET_MAINNETS.has(network));
       const amounts = await Promise.all(
         networks.map((network) => {
@@ -70,17 +87,41 @@ export default function ProductAssetsPage() {
       return { token, amount: sumKnownBalances(amounts).total, known: amounts.some((amount) => amount !== undefined) };
     }
 
+    async function loadTestnetRows() {
+      const rows: TestnetHolding[] = [];
+      for (const token of tokens) {
+        const networks = TOKEN_NETWORKS[token].filter(
+          (network) => ASSET_TESTNETS.has(network) && ASSET_BALANCE_NETWORKS.has(network),
+        );
+        const loaded = await Promise.all(
+          networks.map(async (network) => {
+            const owner = getDepositAddress(network, accounts);
+            const amount = owner ? await getDepositTokenBalance(token, network, owner) : undefined;
+            return { token, network, amount };
+          }),
+        );
+        for (const row of loaded) {
+          if (typeof row.amount === "bigint" && row.amount > BigInt(0)) {
+            rows.push({ token: row.token, network: row.network, amount: row.amount });
+          }
+        }
+      }
+      return rows;
+    }
+
     Promise.all([
-      Promise.all(tokens.map(loadToken)),
+      Promise.all(tokens.map(loadMainnetToken)),
+      loadTestnetRows(),
       base ? getBaseUsdcWithdrawable(base) : Promise.resolve(undefined),
       base ? getMorphoVaultV2Assets(base) : Promise.resolve(undefined),
-    ]).then(([loaded, aave, morpho]) => {
+    ]).then(([loaded, testnets, aave, morpho]) => {
       if (cancelled) return;
       setHoldings(
         loaded
           .filter((item) => item.known && item.amount > BigInt(0))
           .map(({ token, amount }) => ({ token, amount })),
       );
+      setTestnetHoldings(testnets);
       const nextPositions: Position[] = [];
       if (typeof aave === "bigint" && aave > BigInt(0)) {
         nextPositions.push({ id: "aave", name: PORTFOLIO_PRODUCTS.aave, amount: aave });
@@ -96,7 +137,7 @@ export default function ProductAssetsPage() {
     };
   }, [accounts, isLoading]);
 
-  if (isLoading || holdings === null || positions === null) {
+  if (isLoading || holdings === null || positions === null || testnetHoldings === null) {
     return <PageSkeleton kind="assets" />;
   }
 
@@ -106,7 +147,7 @@ export default function ProductAssetsPage() {
     <main className="wallet-page assets-page">
       <h1>내 자산</h1>
       <section className="assets-total" aria-label="총 자산">
-        <span>총 자산</span>
+        <span>총 자산 (메인넷)</span>
         <div className="assets-total-row">
           <strong>{formatTotal(total, unit, rates)}</strong>
           <div className="assets-menu" ref={unitRef}>
@@ -142,8 +183,12 @@ export default function ProductAssetsPage() {
         </div>
       </section>
       <div className="assets-actions">
-        <Link href="/product/deposit" className="assets-deposit">입금</Link>
-        <Link href="/product/withdraw" className="assets-withdraw">출금</Link>
+        <Link href="/product/deposit" className="assets-deposit">
+          입금
+        </Link>
+        <Link href="/product/withdraw" className="assets-withdraw">
+          출금
+        </Link>
       </div>
       <section className="assets-section">
         <h2>자산</h2>
@@ -162,6 +207,40 @@ export default function ProductAssetsPage() {
                 <span>
                   <b>{formatQuantity(item.amount)}</b>
                   <small>{formatUsd(asUsd(item.amount))}</small>
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+      <section className="assets-section">
+        <h2>테스트넷</h2>
+        <p className="assets-empty" style={{ marginBottom: "0.75rem" }}>
+          총자산에는 넣지 않아요. 바꾸기·입출금 테스트용 잔고입니다.
+        </p>
+        <div className="assets-columns">
+          <span>이름</span>
+          <span>수량</span>
+        </div>
+        {testnetHoldings.length === 0 ? (
+          <p className="assets-empty">테스트넷 잔고가 없어요.</p>
+        ) : (
+          <div className="assets-list">
+            {testnetHoldings.map((item) => (
+              <Link
+                key={`${item.token}:${item.network}`}
+                href={`/product/assets/${item.token}`}
+              >
+                <TokenMark token={item.token} size={32} />
+                <strong>
+                  {item.token}
+                  <small style={{ display: "block", fontWeight: 400, color: "#666" }}>
+                    {networkLabel(item.network)}
+                  </small>
+                </strong>
+                <span>
+                  <b>{formatQuantity(item.amount)}</b>
+                  <small>테스트넷</small>
                 </span>
               </Link>
             ))}

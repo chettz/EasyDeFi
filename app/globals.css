@@ -4606,3 +4606,26 @@ div.wallet-settings-row {
   color: #8b95a1;
   cursor: not-allowed;
 }
+
+/* product 바꾸기: 설명 ↔ 위젯 간격 축소 */
+.bridge-swap-page {
+  gap: 8px;
+}
+
+.bridge-swap-page .lifi-widget-embed {
+  margin-top: -2px;
+}
+
+/* LI.FI Widget: 설정 아이콘 숨김 (활동은 history:true) */
+.lifi-widget-embed [id^="widget-header"] .MuiAppBar-root > .MuiBox-root:last-child {
+  display: none;
+}
+
+/* 홈 빈 헤더(제목 ZWSP·아이콘 없음) 접기. 뒤로 버튼 있는 하위 화면은 유지 */
+.lifi-widget-embed [id^="widget-header"] > .MuiAppBar-root:not(:has(> button:first-child)) {
+  display: none;
+}
+
+.lifi-widget-embed [id^="widget-header"]:not(:has(> .MuiAppBar-root button:first-child)) {
+  display: none;
+}

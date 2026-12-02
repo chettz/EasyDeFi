@@ -2,7 +2,7 @@
 
 import { PrivyProvider } from "@privy-io/react-auth";
 import { toSolanaWalletConnectors } from "@privy-io/react-auth/solana";
-import { baseSepolia, kaia, kairos } from "viem/chains";
+import { base, baseSepolia, kaia, kairos, mainnet, sepolia } from "viem/chains";
 import { RegisterWalletAddresses } from "@/components/RegisterWalletAddresses";
 import { RetryPendingActivities } from "@/components/RetryPendingActivities";
 import { PaymentPinProvider } from "@/features/payment-pin/PaymentPinProvider";
@@ -18,7 +18,8 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       config={{
         loginMethods: ["google", "email", "wallet"],
         defaultChain: baseSepolia,
-        supportedChains: [baseSepolia, kaia, kairos],
+        // LI.FI Widget(D1) allowlist + 기존 Kaia 지원
+        supportedChains: [baseSepolia, base, mainnet, sepolia, kaia, kairos],
         appearance: {
           walletChainType: "ethereum-only",
           walletList: [

@@ -10,7 +10,10 @@ type Tab = {
   href?: string;
   icon: string;
   activeIcon?: string;
-  wallet?: boolean;
+  /** 바꾸기(브릿지&스왑) 탭 */
+  swap?: boolean;
+  /** 내 자산 — 입금·출금 하위 화면도 활성 */
+  assets?: boolean;
 };
 
 const tabs: readonly Tab[] = [
@@ -22,20 +25,35 @@ const tabs: readonly Tab[] = [
   },
   { label: "예치", href: "/product/earn", icon: "/figma/tab-history.svg", activeIcon: "/figma/tab-earn-active.svg" },
   {
-    label: "입출금",
-    href: "/product/transfer",
+    label: "바꾸기",
+    href: "/product/bridge-swap",
     icon: "/figma/tab-transfer-inactive.svg",
     activeIcon: "/figma/tab-deposit.svg",
-    wallet: true,
+    swap: true,
   },
   { label: "거래내역", href: "/product/transactions", icon: "/figma/tab-wallet.svg", activeIcon: "/figma/tab-wallet-active.svg" },
-  { label: "내 자산", href: "/product/assets", icon: "/figma/tab-transfer.svg", activeIcon: "/figma/tab-transfer-active.svg" },
+  {
+    label: "내 자산",
+    href: "/product/assets",
+    icon: "/figma/tab-transfer.svg",
+    activeIcon: "/figma/tab-transfer-active.svg",
+    assets: true,
+  },
 ];
 
 function isActive(tab: Tab, pathname: string) {
-  if (tab.wallet) return ["/product/transfer", "/product/deposit", "/product/withdraw"].includes(pathname);
+  if (tab.swap) {
+    return pathname === "/product/bridge-swap" || pathname.startsWith("/product/bridge-swap/");
+  }
+  if (tab.assets) {
+    return (
+      pathname === "/product/assets" ||
+      pathname.startsWith("/product/assets/") ||
+      pathname === "/product/deposit" ||
+      pathname === "/product/withdraw"
+    );
+  }
   if (tab.href === "/product/earn") return pathname === "/product/earn" || pathname.startsWith("/product/earn/");
-  if (tab.href === "/product/assets") return pathname === "/product/assets" || pathname.startsWith("/product/assets/");
   if (tab.href === "/product/transactions") {
     return pathname === "/product/transactions" || pathname.startsWith("/product/transactions/");
   }

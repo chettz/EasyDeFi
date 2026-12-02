@@ -1,11 +1,14 @@
-allowBuilds:
-  '@reown/appkit': true
-  bufferutil: true
-  keccak: true
-  sharp: false
-  unrs-resolver: false
-  utf-8-validate: true
+packages:
+  - "."
 
-# slow-redact 0.3.2 is missing its published runtime files.
+# registry에 없는 viem@2.58.x → 2.57.16
 overrides:
-  slow-redact: 0.3.1
+  viem: 2.57.16
+
+# 네이티브 빌드 스크립트는 스킵 (선택적 성능 최적화용)
+allowBuilds:
+  "@reown/appkit": false
+  bufferutil: false
+  keccak: false
+  unrs-resolver: false
+  utf-8-validate: false

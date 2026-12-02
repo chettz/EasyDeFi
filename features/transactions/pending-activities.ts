@@ -19,6 +19,26 @@ export type PendingActivity =
       recipient: string;
       amountRaw: string;
       feeTxHash?: Hash;
+    }
+  | {
+      id: string;
+      kind: "bridge";
+      txHash: string;
+      routeId?: string;
+      fromChainId: number;
+      toChainId: number;
+      fromTokenSymbol?: string;
+      fromTokenAddress?: string;
+      fromTokenDecimals?: number;
+      fromAmount?: string;
+      toTokenSymbol?: string;
+      toTokenAddress?: string;
+      toAmount?: string;
+      fromAddress?: string;
+      toAddress?: string;
+      tool?: string;
+      transactionId?: string;
+      lifiStatus?: string;
     };
 
 function readQueue(): PendingActivity[] {
@@ -47,18 +67,39 @@ async function postActivity(activity: PendingActivity, token: string) {
   const endpoint =
     activity.kind === "aave"
       ? "/api/transactions/aave"
-      : "/api/transactions/withdraw";
+      : activity.kind === "withdraw"
+        ? "/api/transactions/withdraw"
+        : "/api/transactions/bridge";
   const body =
     activity.kind === "aave"
       ? { type: activity.type, txHash: activity.txHash }
-      : {
-          network: activity.network,
-          token: activity.token,
-          txHash: activity.txHash,
-          feeTxHash: activity.feeTxHash,
-          recipient: activity.recipient,
-          amountRaw: activity.amountRaw,
-        };
+      : activity.kind === "withdraw"
+        ? {
+            network: activity.network,
+            token: activity.token,
+            txHash: activity.txHash,
+            feeTxHash: activity.feeTxHash,
+            recipient: activity.recipient,
+            amountRaw: activity.amountRaw,
+          }
+        : {
+            txHash: activity.txHash,
+            routeId: activity.routeId,
+            fromChainId: activity.fromChainId,
+            toChainId: activity.toChainId,
+            fromTokenSymbol: activity.fromTokenSymbol,
+            fromTokenAddress: activity.fromTokenAddress,
+            fromTokenDecimals: activity.fromTokenDecimals,
+            fromAmount: activity.fromAmount,
+            toTokenSymbol: activity.toTokenSymbol,
+            toTokenAddress: activity.toTokenAddress,
+            toAmount: activity.toAmount,
+            fromAddress: activity.fromAddress,
+            toAddress: activity.toAddress,
+            tool: activity.tool,
+            transactionId: activity.transactionId,
+            lifiStatus: activity.lifiStatus,
+          };
   return fetch(endpoint, {
     method: "POST",
     headers: {

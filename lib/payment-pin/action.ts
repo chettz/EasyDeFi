@@ -1,4 +1,4 @@
-export const PAYMENT_PIN_ACTIONS = ["withdraw", "supply", "redeem"] as const;
+export const PAYMENT_PIN_ACTIONS = ["withdraw", "supply", "redeem", "bridge_swap"] as const;
 
 export type PaymentPinAction = (typeof PAYMENT_PIN_ACTIONS)[number];
 

@@ -452,27 +452,27 @@ export default function LabHome() {
         {usdcTxHash && <p>USDC transfer tx: {usdcTxHash}</p>}
       </fieldset>
       
-      {/* 입출금 페이지 이동 */}
+      {/* D4 정보구조: 바꾸기 탭 / 입금·출금은 내 자산 */}
       <fieldset style={{ marginTop: "1.5rem", padding: "1rem", border: "1px solid #888" }}>
-        <legend>[입금 / 출금 테스트]</legend>
-        <p style={{ display: "flex", gap: "0.75rem" }}>
-          <Link href="/lab/deposit" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
-            입금
+        <legend>[D4 네비 · product 대응]</legend>
+        <p style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+          <Link href="/lab/bridge-swap" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
+            바꾸기
           </Link>
-          <Link href="/lab/withdraw" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
-            출금
+          <Link href="/lab/assets" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
+            내 자산 (입금·출금)
           </Link>
           <Link href="/lab/defi-list" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
             DeFi list
-          </Link>
-          <Link href="/lab/assets" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
-            내 자산
           </Link>
           <Link href="/lab/transactions" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
             거래내역
           </Link>
           <Link href="/lab/wallet" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
             내 지갑
+          </Link>
+          <Link href="/product/bridge-swap" style={{ border: "1px solid #444", padding: "0.5rem 0.75rem" }}>
+            product 바꾸기
           </Link>
         </p>
       </fieldset>

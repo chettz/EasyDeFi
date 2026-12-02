@@ -6,24 +6,34 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "node scripts/strip-noble-curves-maps.mjs"
   },
   "dependencies": {
+    "@lifi/sdk": "^4.13.0",
+    "@lifi/widget": "4.11.0",
+    "@lifi/widget-provider-ethereum": "4.2.0",
+    "@lifi/widget-provider-solana": "4.1.11",
     "@privy-io/react-auth": "^3.37.2",
     "@privy-io/server-auth": "^1.32.5",
+    "@privy-io/wagmi": "^4.0.20",
     "@solana-program/memo": "^0.13.1",
     "@solana-program/system": "^0.14.1",
     "@solana-program/token": "^0.16.1",
     "@solana/kit": "^8.3.0",
     "@supabase/supabase-js": "^2.118.0",
+    "@tanstack/react-query": "^5.101.4",
+    "@wagmi/core": "3.6.9",
     "@zerodev/sdk": "^5.5.12",
+    "bs58": "^6.0.0",
     "next": "16.3.1",
     "permissionless": "^0.3.7",
     "qrcode.react": "^4.2.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "thread-stream": "3.1.0",
-    "viem": "^2.55.18"
+    "viem": "2.57.16",
+    "wagmi": "3.7.11"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -34,7 +44,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
     "tailwindcss": "^4",
-    "typescript": "5.6.3"
+    "typescript": "5.9.3"
   },
   "packageManager": "pnpm@12.4.2+sha512.08adc6613180275c7c9edada39dcf08c9c61ad4e7eaf330a4f3461f102b0f907423454d117f98e72d47fef0616070644d7bffc973a6a57f5090a6d7c368b07c9"
 }

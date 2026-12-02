@@ -1036,7 +1036,7 @@ export function WithdrawFlow({ variant = "product" }: { variant?: "lab" | "produ
   return (
     <main className="wallet-page move-page">
       <div className="wallet-title-row">
-        <Link href="/product/transfer" className="wallet-back" aria-label="입출금으로 돌아가기">
+        <Link href="/product/assets" className="wallet-back" aria-label="내 자산으로 돌아가기">
           <Image src="/figma/move-back.svg" alt="" width={24} height={24} />
         </Link>
         <h1>출금</h1>

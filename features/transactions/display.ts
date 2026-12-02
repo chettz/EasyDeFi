@@ -4,7 +4,7 @@ import { ACTIVITY_STATUS_LABELS, type ActivityStatus, type ActivityType, type Tr
 export function activityTitle(type: ActivityType, symbol: string) {
   if (type === "SUPPLY") return `${symbol} 넣기`;
   if (type === "REDEEM") return `${symbol} 꺼내기`;
-  if (type === "BRIDGE") return "브릿지";
+  if (type === "BRIDGE") return "브릿지&스왑";
   return type === "DEPOSIT" ? "입금" : "출금";
 }
 

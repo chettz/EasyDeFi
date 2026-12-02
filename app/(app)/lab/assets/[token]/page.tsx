@@ -6,7 +6,13 @@ import { use, useEffect, useState } from "react";
 import { formatUnits } from "viem";
 import { useDepositAccounts } from "@/hooks/useDepositAccounts";
 import { getDepositAddress } from "@/lib/deposit/deposit-address";
-import { ASSET_MAINNETS, TOKEN_NETWORKS, type DepositNetwork, type DepositToken } from "@/lib/deposit/networks";
+import {
+  ASSET_BALANCE_NETWORKS,
+  isAssetTestnet,
+  TOKEN_NETWORKS,
+  type DepositNetwork,
+  type DepositToken,
+} from "@/lib/deposit/networks";
 import { getDepositTokenBalance } from "@/lib/withdraw/token-balance";
 
 const page = { width: "100%", padding: "2rem 3rem", boxSizing: "border-box" as const };
@@ -31,7 +37,7 @@ export default function TokenAssetsPage({ params }: { params: Promise<{ token: s
   useEffect(() => {
     if (!token || isLoading) return;
     let cancelled = false;
-    const networks = TOKEN_NETWORKS[token].filter((network) => ASSET_MAINNETS.has(network));
+    const networks = TOKEN_NETWORKS[token].filter((network) => ASSET_BALANCE_NETWORKS.has(network));
     Promise.all(
       networks.map(async (network) => {
         const owner = getDepositAddress(network, accounts);
@@ -75,7 +81,10 @@ export default function TokenAssetsPage({ params }: { params: Promise<{ token: s
           {rows.map((row) => (
             <tr key={row.network}>
               <td style={cell}>{token}</td>
-              <td style={cell}>{row.network}</td>
+              <td style={cell}>
+                {row.network}
+                {isAssetTestnet(row.network) ? " · 테스트넷" : ""}
+              </td>
               <td style={{ ...cell, textAlign: "right" }}>
                 {row.amount === undefined ? (
                   "조회 실패"
@@ -83,7 +92,7 @@ export default function TokenAssetsPage({ params }: { params: Promise<{ token: s
                   <>
                     {formatUnits(row.amount, 6)}
                     <br />
-                    {formatUsd(row.amount)}
+                    {isAssetTestnet(row.network) ? "테스트넷" : formatUsd(row.amount)}
                   </>
                 )}
               </td>

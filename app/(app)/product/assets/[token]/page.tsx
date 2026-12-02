@@ -4,7 +4,14 @@ import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { useDepositAccounts } from "@/hooks/useDepositAccounts";
 import { getDepositAddress } from "@/lib/deposit/deposit-address";
-import { ASSET_MAINNETS, TOKEN_NETWORKS, type DepositNetwork, type DepositToken } from "@/lib/deposit/networks";
+import {
+  ASSET_BALANCE_NETWORKS,
+  ASSET_MAINNETS,
+  isAssetTestnet,
+  TOKEN_NETWORKS,
+  type DepositNetwork,
+  type DepositToken,
+} from "@/lib/deposit/networks";
 import { getDepositTokenBalance } from "@/lib/withdraw/token-balance";
 import { asUsd, formatQuantity, formatUsd, networkLabel } from "@/features/assets/format";
 import { NetworkMark, TokenMark } from "@/features/assets/marks";
@@ -23,10 +30,25 @@ export default function ProductTokenAssetsPage({ params }: { params: Promise<{ t
   useEffect(() => {
     if (!token || isLoading) return;
     let cancelled = false;
-    const networkOrder: DepositNetwork[] = ["base", "카이아", "이더리움", "아크", "솔라나"];
+    const networkOrder: DepositNetwork[] = [
+      "base",
+      "카이아",
+      "이더리움",
+      "아크",
+      "솔라나",
+      "baseSepolia",
+      "sepolia",
+      "kaiaKairos",
+      "arcTestnet",
+      "Devnet",
+    ];
     const networks = TOKEN_NETWORKS[token]
-      .filter((network) => ASSET_MAINNETS.has(network))
-      .sort((a, b) => networkOrder.indexOf(a) - networkOrder.indexOf(b));
+      .filter((network) => ASSET_BALANCE_NETWORKS.has(network))
+      .sort((a, b) => {
+        const ai = networkOrder.indexOf(a);
+        const bi = networkOrder.indexOf(b);
+        return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+      });
     Promise.all(
       networks.map(async (network) => {
         const owner = getDepositAddress(network, accounts);
@@ -50,8 +72,10 @@ export default function ProductTokenAssetsPage({ params }: { params: Promise<{ t
   }
   if (isLoading || rows === null) return <PageSkeleton kind="assets-token" />;
 
-  const known = rows.flatMap((row) => (row.amount === undefined ? [] : [row.amount]));
-  const total = known.reduce((sum, amount) => sum + amount, BigInt(0));
+  const mainnetKnown = rows.flatMap((row) =>
+    row.amount !== undefined && ASSET_MAINNETS.has(row.network) ? [row.amount] : [],
+  );
+  const mainnetTotal = mainnetKnown.reduce((sum, amount) => sum + amount, BigInt(0));
 
   return (
     <main className="wallet-page assets-page assets-token">
@@ -66,12 +90,12 @@ export default function ProductTokenAssetsPage({ params }: { params: Promise<{ t
           <TokenMark token={token} size={48} />
           <strong>{token}</strong>
         </div>
-        {known.length === 0 ? (
-          <p className="assets-summary-amount">조회 실패</p>
+        {mainnetKnown.length === 0 ? (
+          <p className="assets-summary-amount">메인넷 잔고 없음</p>
         ) : (
           <>
-            <p className="assets-summary-amount">{formatQuantity(total)}</p>
-            <p className="assets-summary-usd">{formatUsd(asUsd(total))}</p>
+            <p className="assets-summary-amount">{formatQuantity(mainnetTotal)}</p>
+            <p className="assets-summary-usd">{formatUsd(asUsd(mainnetTotal))} · 메인넷</p>
           </>
         )}
       </section>
@@ -90,13 +114,14 @@ export default function ProductTokenAssetsPage({ params }: { params: Promise<{ t
             <span>
               <NetworkMark network={row.network} />
               {networkLabel(row.network)}
+              {isAssetTestnet(row.network) ? " · 테스트넷" : ""}
             </span>
             {row.amount === undefined ? (
               <strong>조회 실패</strong>
             ) : (
               <span className="assets-network-amount">
                 <b>{formatQuantity(row.amount)}</b>
-                <small>{formatUsd(asUsd(row.amount))}</small>
+                <small>{isAssetTestnet(row.network) ? "테스트넷" : formatUsd(asUsd(row.amount))}</small>
               </span>
             )}
           </div>

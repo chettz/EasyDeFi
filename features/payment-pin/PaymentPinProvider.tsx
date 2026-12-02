@@ -746,7 +746,7 @@ export function PaymentPinProvider({ children }: { children: ReactNode }) {
       {recoveryForm.fromLock ? (
         <div className="pin-recovery-notice">
           <strong>5번 틀려서 결제 비밀번호 재설정이 필요해요.</strong>
-          <p>비밀번호를 다시 설정하기 전에는 출금, USDC 넣기, USDC 빼기를 할 수 없어요.</p>
+          <p>비밀번호를 다시 설정하기 전에는 출금, USDC 넣기, USDC 빼기, 브릿지&스왑을 할 수 없어요.</p>
         </div>
       ) : null}
       {recoveryForm.account?.method === "email" && (recoveryForm.step === "code" || recoveryForm.step === "lock" || recoveryForm.step === "email") ? (

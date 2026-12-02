@@ -37,21 +37,21 @@ export function ProductMark({ product, size }: { product: PortfolioProduct; size
 }
 
 export function NetworkMark({ network }: { network: DepositNetwork }) {
-  if (network === "base") {
+  if (network === "base" || network === "baseSepolia") {
     return (
       <span className="assets-net-icon">
         <Image src="/figma/asset-base.svg" alt="" width={13} height={13} className="assets-base" />
       </span>
     );
   }
-  if (network === "카이아") {
+  if (network === "카이아" || network === "kaiaKairos") {
     return <Image src="/figma/asset-kaia.png" alt="" width={24} height={24} className="assets-kaia" />;
   }
-  if (network === "이더리움") return <EthereumMark />;
-  if (network === "아크") {
+  if (network === "이더리움" || network === "sepolia") return <EthereumMark />;
+  if (network === "아크" || network === "arcTestnet") {
     return <Image src="/figma/asset-arc.svg" alt="" width={24} height={24} className="assets-arc" />;
   }
-  if (network === "솔라나") {
+  if (network === "솔라나" || network === "Devnet") {
     return <Image src="/figma/asset-solana.svg" alt="" width={22} height={19} className="assets-solana" />;
   }
   return null;

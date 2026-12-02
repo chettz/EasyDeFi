@@ -117,7 +117,7 @@ export default function ProductTransactionsPage() {
       <header className="tx-heading">
         <h1>거래내역</h1>
         <p>
-          넣기·꺼내기·브릿지·입출금 내역이에요.
+          넣기·꺼내기·바꾸기·입금·출금 내역이에요.
           <br />
           눌러서 자세히 볼 수 있어요.
         </p>
