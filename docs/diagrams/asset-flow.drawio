@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" agent="EasyDeFi">
+  <diagram id="assets" name="자산 이동">
+    <mxGraphModel dx="1480" dy="520" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ext" value="&lt;b&gt;외부&lt;/b&gt;&lt;br&gt;거래소 · 다른 지갑" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F2F4F6;strokeColor=#8B95A1;fontFamily=Malgun Gothic;fontSize=14;fontColor=#191F28;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="addr" value="&lt;b&gt;입금 주소&lt;/b&gt;&lt;br&gt;Kernel · EOA · Solana" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F4F8FC;strokeColor=#3E6F99;fontFamily=Malgun Gothic;fontSize=14;fontColor=#191F28;" vertex="1" parent="1">
+          <mxGeometry x="340" y="70" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="swap" value="&lt;b&gt;바꾸기&lt;/b&gt;&lt;br&gt;체인 · 토큰 전환" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3F7F4;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=14;fontColor=#191F28;" vertex="1" parent="1">
+          <mxGeometry x="660" y="70" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="usdc" value="&lt;b&gt;Base USDC&lt;/b&gt;&lt;br&gt;예치에 쓰는 잔액" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F7F5F2;strokeColor=#8D7358;fontFamily=Malgun Gothic;fontSize=14;fontColor=#191F28;" vertex="1" parent="1">
+          <mxGeometry x="960" y="70" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="earn" value="&lt;b&gt;예치 상품&lt;/b&gt;&lt;br&gt;Aave V3&lt;br&gt;Morpho Vault V2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FBF7F3;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=14;fontColor=#191F28;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="70" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="입금" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="115" as="sourcePoint" />
+            <mxPoint x="340" y="115" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="필요 시" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="115" as="sourcePoint" />
+            <mxPoint x="660" y="115" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="860" y="115" as="sourcePoint" />
+            <mxPoint x="960" y="115" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="넣기" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1160" y="115" as="sourcePoint" />
+            <mxPoint x="1240" y="115" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="back" value="&lt;b&gt;지갑 잔액&lt;/b&gt;&lt;br&gt;꺼낸 USDC" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F4F8FC;strokeColor=#3E6F99;fontFamily=Malgun Gothic;fontSize=14;fontColor=#191F28;" vertex="1" parent="1">
+          <mxGeometry x="660" y="280" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="&lt;b&gt;받는 주소&lt;/b&gt;&lt;br&gt;사용자가 입력" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F2F4F6;strokeColor=#8B95A1;fontFamily=Malgun Gothic;fontSize=14;fontColor=#191F28;" vertex="1" parent="1">
+          <mxGeometry x="340" y="280" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="꺼내기" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1340" y="180" as="sourcePoint" />
+            <mxPoint x="760" y="280" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1340" y="230" />
+              <mxPoint x="760" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="출금" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="325" as="sourcePoint" />
+            <mxPoint x="540" y="325" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="foot" value="입금은 앱이 받기만 한다. 넣기·꺼내기·출금·바꾸기는 사용자 서명이 있어야 실행되고, 가스는 가능한 경로에서 USDC로 낸다. Solana 출금은 아직 없다." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Malgun Gothic;fontSize=13;fontColor=#4E5968;" vertex="1" parent="1">
+          <mxGeometry x="40" y="410" width="1400" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

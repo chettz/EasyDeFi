@@ -4,130 +4,130 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="h1" value="사용자" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E8F1FB;strokeColor=#5E87AB;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1C1917;" vertex="1" parent="1">
+        <mxCell id="h1" value="사용자" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F4F8FC;strokeColor=#3E6F99;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
           <mxGeometry x="36" y="20" width="130" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="h2" value="EasyDeFi 앱" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E8F1FB;strokeColor=#5E87AB;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1C1917;" vertex="1" parent="1">
+        <mxCell id="h2" value="EasyDeFi 앱" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F4F8FC;strokeColor=#3E6F99;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
           <mxGeometry x="230" y="20" width="150" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="h3" value="EasyDeFi API" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F6F1E7;strokeColor=#A6844A;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1C1917;" vertex="1" parent="1">
+        <mxCell id="h3" value="EasyDeFi API" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F7F5F2;strokeColor=#8D7358;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#5C4A3A;" vertex="1" parent="1">
           <mxGeometry x="450" y="20" width="150" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="h4" value="Privy 지갑" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E7F3EC;strokeColor=#5E8F6E;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1C1917;" vertex="1" parent="1">
+        <mxCell id="h4" value="Privy 지갑" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F3F7F4;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1F5C3E;" vertex="1" parent="1">
           <mxGeometry x="670" y="20" width="140" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="h5" value="Pimlico" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E7F3EC;strokeColor=#5E8F6E;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1C1917;" vertex="1" parent="1">
+        <mxCell id="h5" value="Pimlico" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F3F7F4;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1F5C3E;" vertex="1" parent="1">
           <mxGeometry x="880" y="20" width="130" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="h6" value="Kernel" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8EDE4;strokeColor=#C4844A;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1C1917;" vertex="1" parent="1">
+        <mxCell id="h6" value="Kernel" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FBF7F3;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#8A4B1F;" vertex="1" parent="1">
           <mxGeometry x="1080" y="20" width="130" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="h7" value="Aave V3" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8EDE4;strokeColor=#C4844A;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#1C1917;" vertex="1" parent="1">
+        <mxCell id="h7" value="Aave V3" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FBF7F3;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontStyle=1;fontColor=#8A4B1F;" vertex="1" parent="1">
           <mxGeometry x="1280" y="20" width="160" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#C5BEB6;html=1;" edge="1" parent="1">
+        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#D1D6DB;html=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="101" y="60" as="sourcePoint" />
             <mxPoint x="101" y="760" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#C5BEB6;html=1;" edge="1" parent="1">
+        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#D1D6DB;html=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="305" y="60" as="sourcePoint" />
             <mxPoint x="305" y="760" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#C5BEB6;html=1;" edge="1" parent="1">
+        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#D1D6DB;html=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="525" y="60" as="sourcePoint" />
             <mxPoint x="525" y="760" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#C5BEB6;html=1;" edge="1" parent="1">
+        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#D1D6DB;html=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="740" y="60" as="sourcePoint" />
             <mxPoint x="740" y="760" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l5" value="" style="endArrow=none;dashed=1;strokeColor=#C5BEB6;html=1;" edge="1" parent="1">
+        <mxCell id="l5" value="" style="endArrow=none;dashed=1;strokeColor=#D1D6DB;html=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="945" y="60" as="sourcePoint" />
             <mxPoint x="945" y="760" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l6" value="" style="endArrow=none;dashed=1;strokeColor=#C5BEB6;html=1;" edge="1" parent="1">
+        <mxCell id="l6" value="" style="endArrow=none;dashed=1;strokeColor=#D1D6DB;html=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1145" y="60" as="sourcePoint" />
             <mxPoint x="1145" y="760" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l7" value="" style="endArrow=none;dashed=1;strokeColor=#C5BEB6;html=1;" edge="1" parent="1">
+        <mxCell id="l7" value="" style="endArrow=none;dashed=1;strokeColor=#D1D6DB;html=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1360" y="60" as="sourcePoint" />
             <mxPoint x="1360" y="760" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m1" value="1. 금액 입력" style="endArrow=block;endFill=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m1" value="1. 금액 입력" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="101" y="100" as="sourcePoint" />
             <mxPoint x="305" y="100" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m2" value="2. 수수료 견적" style="endArrow=block;endFill=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m2" value="2. 수수료 견적" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="305" y="160" as="sourcePoint" />
             <mxPoint x="945" y="160" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m3" value="3. 예상 USDC 수수료" style="endArrow=open;dashed=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m3" value="3. 예상 USDC 수수료" style="endArrow=open;dashed=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="945" y="214" as="sourcePoint" />
             <mxPoint x="305" y="214" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m4" value="4. 결제 비밀번호 확인" style="endArrow=block;endFill=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m4" value="4. 결제 비밀번호 확인" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="305" y="280" as="sourcePoint" />
             <mxPoint x="525" y="280" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m5" value="5. approve + supply 서명" style="endArrow=block;endFill=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m5" value="5. approve + supply 서명" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="305" y="346" as="sourcePoint" />
             <mxPoint x="740" y="346" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m6" value="6. 소유자 서명" style="endArrow=open;dashed=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m6" value="6. 소유자 서명" style="endArrow=open;dashed=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="740" y="400" as="sourcePoint" />
             <mxPoint x="305" y="400" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m7" value="7. UserOperation 제출" style="endArrow=block;endFill=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m7" value="7. UserOperation 제출" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="305" y="466" as="sourcePoint" />
             <mxPoint x="945" y="466" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m8" value="8. 검증 후 실행" style="endArrow=block;endFill=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m8" value="8. 검증 후 실행" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="945" y="532" as="sourcePoint" />
             <mxPoint x="1145" y="532" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m9" value="9. approve, supply" style="endArrow=block;endFill=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m9" value="9. approve, supply" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1145" y="598" as="sourcePoint" />
             <mxPoint x="1360" y="598" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m10" value="10. 거래 기록 저장" style="endArrow=block;endFill=1;html=1;strokeColor=#5C5346;fontFamily=Malgun Gothic;fontSize=12;fontColor=#1C1917;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m10" value="10. 거래 기록 저장" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=12;fontColor=#191F28;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="305" y="664" as="sourcePoint" />
             <mxPoint x="525" y="664" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="note" value="가스는 같은 Kernel의 USDC로 Pimlico Paymaster가 정산한다. Morpho 넣기도 approve와 deposit을 한 번의 서명으로 실행한다." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Malgun Gothic;fontSize=12;fontColor=#3F3A36;" vertex="1" parent="1">
+        <mxCell id="note" value="가스는 같은 Kernel의 USDC로 Pimlico Paymaster가 정산한다. Morpho 넣기도 approve와 deposit을 한 번의 서명으로 실행한다." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;" vertex="1" parent="1">
           <mxGeometry x="305" y="700" width="900" height="40" as="geometry" />
         </mxCell>
       </root>
