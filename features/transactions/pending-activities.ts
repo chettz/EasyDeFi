@@ -12,6 +12,12 @@ export type PendingActivity =
     }
   | {
       id: string;
+      kind: "morpho";
+      type: "SUPPLY" | "REDEEM";
+      txHash: Hash;
+    }
+  | {
+      id: string;
       kind: "withdraw";
       network: DepositNetwork;
       token: DepositToken;
@@ -67,11 +73,13 @@ async function postActivity(activity: PendingActivity, token: string) {
   const endpoint =
     activity.kind === "aave"
       ? "/api/transactions/aave"
-      : activity.kind === "withdraw"
-        ? "/api/transactions/withdraw"
-        : "/api/transactions/bridge";
+      : activity.kind === "morpho"
+        ? "/api/transactions/morpho"
+        : activity.kind === "withdraw"
+          ? "/api/transactions/withdraw"
+          : "/api/transactions/bridge";
   const body =
-    activity.kind === "aave"
+    activity.kind === "aave" || activity.kind === "morpho"
       ? { type: activity.type, txHash: activity.txHash }
       : activity.kind === "withdraw"
         ? {

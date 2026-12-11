@@ -48,9 +48,12 @@ export default async function DefiListPage() {
             <tr key={row[1]}>
               {row.map((value, index) => (
                 <td key={columns[index]} style={{ ...cellStyle, padding: 0 }}>
-                  {/* Aave 행만 상세 페이지로 간다. */}
-                  {row[1] === "Aave" ? (
-                    <Link href="/lab/defi-list/aave" style={{ display: "block", padding: "0.5rem", color: "inherit" }}>
+                  {/* Aave와 Morpho 행은 상세로 간다. */}
+                  {row[1] === "Aave" || row[1] === "Morpho" ? (
+                    <Link
+                      href={row[1] === "Aave" ? "/lab/defi-list/aave" : "/product/earn/morpho"}
+                      style={{ display: "block", padding: "0.5rem", color: "inherit" }}
+                    >
                       {value}
                     </Link>
                   ) : (

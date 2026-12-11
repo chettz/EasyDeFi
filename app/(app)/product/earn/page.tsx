@@ -80,13 +80,9 @@ export default async function EarnPage() {
           );
           return (
             <li key={product.id}>
-              {product.id === "aave" ? (
-                <Link href="/product/earn/aave" className="earn-card">
-                  {card}
-                </Link>
-              ) : (
-                <div className="earn-card">{card}</div>
-              )}
+              <Link href={`/product/earn/${product.id}`} className="earn-card">
+                {card}
+              </Link>
             </li>
           );
         })}

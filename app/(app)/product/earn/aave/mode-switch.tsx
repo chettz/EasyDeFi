@@ -7,7 +7,15 @@ type Mode = 0 | 1;
 
 let previousMode: Mode | null = null;
 
-export function SupplyModeSwitch({ mode }: { mode: Mode }) {
+export function SupplyModeSwitch({
+  mode,
+  supplyHref = "/product/earn/aave/supply",
+  withdrawHref = "/product/earn/aave/withdraw",
+}: {
+  mode: Mode;
+  supplyHref?: string;
+  withdrawHref?: string;
+}) {
   const [shown, setShown] = useState<Mode>(previousMode ?? mode);
 
   useEffect(() => {
@@ -32,7 +40,7 @@ export function SupplyModeSwitch({ mode }: { mode: Mode }) {
           넣기
         </button>
       ) : (
-        <Link href="/product/earn/aave/supply" role="tab" aria-selected="false">
+        <Link href={supplyHref} role="tab" aria-selected="false">
           넣기
         </Link>
       )}
@@ -41,7 +49,7 @@ export function SupplyModeSwitch({ mode }: { mode: Mode }) {
           꺼내기
         </button>
       ) : (
-        <Link href="/product/earn/aave/withdraw" role="tab" aria-selected="false">
+        <Link href={withdrawHref} role="tab" aria-selected="false">
           꺼내기
         </Link>
       )}
