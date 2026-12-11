@@ -63,6 +63,13 @@ export function buildLifiWidgetConfig(options: BuildLifiWidgetConfigOptions = {}
             accountNotDeployedMessage: "\u200B",
           },
         },
+        main: {
+          featuredTokens: "\u200B",
+          myTokens: "\u200B",
+          popularTokens: "\u200B",
+          allTokens: "\u200B",
+          pinnedTokens: "\u200B",
+        },
       },
       en: {
         header: {
@@ -75,6 +82,13 @@ export function buildLifiWidgetConfig(options: BuildLifiWidgetConfigOptions = {}
           message: {
             accountNotDeployedMessage: "\u200B",
           },
+        },
+        main: {
+          featuredTokens: "\u200B",
+          myTokens: "\u200B",
+          popularTokens: "\u200B",
+          allTokens: "\u200B",
+          pinnedTokens: "\u200B",
         },
       },
     },
@@ -96,6 +110,8 @@ export function buildLifiWidgetConfig(options: BuildLifiWidgetConfigOptions = {}
       addressBookConnectedWallets: true,
       /** Widget 활동(히스토리) 아이콘 — EasyDeFi 거래내역과 중복 */
       history: true,
+      /** 최근 검색 구간 숨김 — 보유→전체 단일 목록으로 단순화 */
+      recentSearches: true,
     },
     chains: {
       from: { allow: [...fromChainIds] },
@@ -125,22 +141,8 @@ export function buildLifiWidgetConfig(options: BuildLifiWidgetConfigOptions = {}
           priceUSD: "1",
         },
       ],
-      featured: [
-        {
-          chainId: LIFI_DEFAULT_DESTINATION.chainId,
-          address: LIFI_DEFAULT_DESTINATION.tokenAddress,
-          symbol: LIFI_DEFAULT_DESTINATION.tokenSymbol,
-          decimals: LIFI_DEFAULT_DESTINATION.decimals,
-          name: "USD Coin",
-        },
-        {
-          chainId: LIFI_CHAIN.kaia,
-          address: LIFI_KAIA_USDT.address,
-          symbol: LIFI_KAIA_USDT.symbol,
-          decimals: LIFI_KAIA_USDT.decimals,
-          name: LIFI_KAIA_USDT.name,
-        },
-      ],
+      // featured/popular를 비우면 Widget이 「주요/내/인기 토큰」구간을 만들지 않고
+      // 보유 잔고(USD) 순 → 나머지 순의 단일 목록으로 정렬한다.
     },
     providers: [
       EthereumProvider({ disableMessageSigning: true }),

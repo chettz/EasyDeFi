@@ -44,7 +44,6 @@ export function BridgeSwapPanel({
   const [kernels, setKernels] = useState<KernelByChain>({});
   const [kernelError, setKernelError] = useState<string | null>(null);
   const [pinMessage, setPinMessage] = useState<string | null>(null);
-  const [fromChainId, setFromChainId] = useState<number | undefined>(undefined);
   const [toChainId, setToChainId] = useState<number>(LIFI_DEFAULT_DESTINATION.chainId);
   const [toTokenAddress, setToTokenAddress] = useState<string>(LIFI_DEFAULT_DESTINATION.tokenAddress);
 
@@ -102,9 +101,6 @@ export function BridgeSwapPanel({
 
   const isSolanaDest = isLifiSolanaChainId(toChainId);
   const isKaiaDest = isLifiKaiaChainId(toChainId);
-  const isKaiaSource = fromChainId !== undefined && isLifiKaiaChainId(fromChainId);
-  /** Kaia 출발은 Kernel UserOp가 아니라 Privy EOA로 전송 */
-  const preferEoa = isKaiaSource;
 
   const toAddress = useMemo(() => {
     if (isSolanaDest) return solanaAddress;
@@ -122,9 +118,6 @@ export function BridgeSwapPanel({
 
   const onDestinationChange = useCallback(
     (next: { fromChainId?: number; toChainId?: number; toToken?: string }) => {
-      if (typeof next.fromChainId === "number" && Number.isFinite(next.fromChainId)) {
-        setFromChainId(next.fromChainId);
-      }
       if (typeof next.toChainId === "number" && Number.isFinite(next.toChainId)) {
         setToChainId(next.toChainId);
       }
@@ -159,8 +152,6 @@ export function BridgeSwapPanel({
           ): {kernelError ?? toAddress ?? "계산 중…"}
           <br />
           서명(owner EOA): {eoaAddress ?? "embedded 없음"}
-          <br />
-          출발 모드: {preferEoa ? "Kaia EOA" : "Kernel UserOp"}
         </p>
       ) : null}
       {pinMessage ? (
@@ -177,7 +168,7 @@ export function BridgeSwapPanel({
               : "선택 체인 Kernel이 없어 기본 Base Kernel로 수신합니다. 도착 체인을 다시 확인해 주세요."}
         </p>
       ) : null}
-      <LifiWagmiProviders key={preferEoa ? "eoa" : "kernel"} preferEoa={preferEoa}>
+      <LifiWagmiProviders>
         <LifiBridgeSwapWidget
           toAddress={toAddress}
           toAddressName={toAddressName}

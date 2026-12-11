@@ -26,9 +26,8 @@ const wagmiConfig = createConfig({
 });
 
 /**
- * Widget이 보는 wagmi 계정 = Kernel 스마트지갑.
- * Privy embedded EOA는 signer만 하고, 전송은 Pimlico UserOp.
- * Kaia 출발은 Kernel 없이 EOA를 그대로 쓰므로 이 bridge를 건너뛴다.
+ * Widget wagmi 계정 = Kernel(Eth/Base) 또는 Kaia EOA.
+ * 체인 전환은 createKernelEip1193Provider 한 곳에서 처리해 Widget 리마운트를 피한다.
  */
 function LifiKernelSmartAccountBridge() {
   useEmbeddedSmartAccountConnector({
@@ -39,12 +38,7 @@ function LifiKernelSmartAccountBridge() {
   return null;
 }
 
-type LifiWagmiProvidersProps = PropsWithChildren<{
-  /** true면 Kernel 래핑 없이 Privy embedded EOA로 전송 (Kaia 출발) */
-  preferEoa?: boolean;
-}>;
-
-export function LifiWagmiProviders({ children, preferEoa = false }: LifiWagmiProvidersProps) {
+export function LifiWagmiProviders({ children }: PropsWithChildren) {
   const [queryClient] = useState(() => new QueryClient());
 
   const setActiveWalletForWagmi = useCallback<SetActiveWalletForWagmiType>(({ wallets }) => {
@@ -57,7 +51,7 @@ export function LifiWagmiProviders({ children, preferEoa = false }: LifiWagmiPro
   return (
     <QueryClientProvider client={queryClient}>
       <WagmiProvider config={wagmiConfig} setActiveWalletForWagmi={setActiveWalletForWagmi}>
-        {!preferEoa ? <LifiKernelSmartAccountBridge /> : null}
+        <LifiKernelSmartAccountBridge />
         {children}
       </WagmiProvider>
     </QueryClientProvider>
