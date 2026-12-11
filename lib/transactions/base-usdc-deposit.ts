@@ -11,6 +11,7 @@ import { base, baseSepolia, mainnet, sepolia } from "viem/chains";
 import type { DepositToken } from "@/lib/deposit/networks";
 import { getTokenContract } from "@/lib/deposit/token-contracts";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { isProtocolRedemption } from "@/lib/transactions/protocol-redemption";
 
 export const EVM_DEPOSIT_NETWORKS = {
   ETH_MAINNET: {
@@ -19,6 +20,7 @@ export const EVM_DEPOSIT_NETWORKS = {
     chain: mainnet,
     rpcUrl: process.env.NEXT_PUBLIC_ETHEREUM_RPC_URL,
     aavePool: null,
+    morphoVault: null,
     confirmations: BigInt(12),
     tokens: ["USDC", "USDT"] as const,
   },
@@ -28,6 +30,7 @@ export const EVM_DEPOSIT_NETWORKS = {
     chain: sepolia,
     rpcUrl: process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL,
     aavePool: null,
+    morphoVault: null,
     confirmations: BigInt(5),
     tokens: ["USDC"] as const,
   },
@@ -37,6 +40,7 @@ export const EVM_DEPOSIT_NETWORKS = {
     chain: base,
     rpcUrl: process.env.NEXT_PUBLIC_BASE_RPC_URL,
     aavePool: "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+    morphoVault: "0xbeef0e0834849aCC03f0089F01f4F1Eeb06873C9",
     confirmations: BigInt(20),
     tokens: ["USDC"] as const,
   },
@@ -46,6 +50,7 @@ export const EVM_DEPOSIT_NETWORKS = {
     chain: baseSepolia,
     rpcUrl: process.env.NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL,
     aavePool: null,
+    morphoVault: null,
     confirmations: BigInt(5),
     tokens: ["USDC"] as const,
   },
@@ -54,17 +59,6 @@ export const EVM_DEPOSIT_NETWORKS = {
 export const BASE_DEPOSIT_NETWORKS = {
   BASE_MAINNET: EVM_DEPOSIT_NETWORKS.BASE_MAINNET,
   BASE_SEPOLIA: EVM_DEPOSIT_NETWORKS.BASE_SEPOLIA,
-} as const;
-
-const aaveWithdrawEvent = {
-  type: "event",
-  name: "Withdraw",
-  inputs: [
-    { indexed: true, name: "reserve", type: "address" },
-    { indexed: true, name: "user", type: "address" },
-    { indexed: true, name: "to", type: "address" },
-    { indexed: false, name: "amount", type: "uint256" },
-  ],
 } as const;
 
 export type BaseDepositNetwork = keyof typeof BASE_DEPOSIT_NETWORKS;
@@ -102,19 +96,17 @@ export async function recordEvmTokenDeposit(parameters: {
   const receipt = await client.getTransactionReceipt({ hash: parameters.hash });
   if (receipt.status !== "success") return false;
 
-  const protocolWithdraw =
-    config.aavePool !== null &&
-    parseEventLogs({
-      abi: [aaveWithdrawEvent],
+  if (
+    isProtocolRedemption({
       logs: receipt.logs,
-      eventName: "Withdraw",
-    }).some(
-      (log) =>
-        log.address.toLowerCase() === config.aavePool.toLowerCase() &&
-        log.args.reserve.toLowerCase() === token.address.toLowerCase() &&
-        log.args.to.toLowerCase() === recipient,
-    );
-  if (protocolWithdraw) return false;
+      recipient,
+      token: token.address,
+      aavePool: config.aavePool,
+      morphoVault: config.morphoVault,
+    })
+  ) {
+    return false;
+  }
 
   const transfer = parseEventLogs({
     abi: erc20Abi,
