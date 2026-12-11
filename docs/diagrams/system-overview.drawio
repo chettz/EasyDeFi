@@ -1,132 +1,132 @@
 <mxfile host="app.diagrams.net" agent="EasyDeFi">
   <diagram id="system" name="시스템 구성도">
-    <mxGraphModel dx="1660" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="800" math="0" shadow="0">
+    <mxGraphModel dx="1745" dy="1391" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="800" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="lane1" value="사용자 기기" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#D3E0EC;fontFamily=Malgun Gothic;fontSize=15;fontStyle=1;fontColor=#1F4E79;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
-          <mxGeometry x="16" y="16" width="276" height="760" as="geometry" />
+        <mxCell id="lane1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#D3E0EC;fontFamily=Malgun Gothic;fontSize=15;fontStyle=1;fontColor=#1F4E79;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" value="사용자 기기" vertex="1">
+          <mxGeometry height="760" width="276" x="16" y="16" as="geometry" />
         </mxCell>
-        <mxCell id="lane2" value="EasyDeFi 서버" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F5F2;strokeColor=#E4DDD4;fontFamily=Malgun Gothic;fontSize=15;fontStyle=1;fontColor=#5C4A3A;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
-          <mxGeometry x="364" y="16" width="292" height="760" as="geometry" />
+        <mxCell id="lane2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F5F2;strokeColor=#E4DDD4;fontFamily=Malgun Gothic;fontSize=15;fontStyle=1;fontColor=#5C4A3A;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" value="EasyDeFi 서버" vertex="1">
+          <mxGeometry height="760" width="292" x="364" y="16" as="geometry" />
         </mxCell>
-        <mxCell id="lane3" value="외부 인프라" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F7F4;strokeColor=#D3E2D8;fontFamily=Malgun Gothic;fontSize=15;fontStyle=1;fontColor=#1F5C3E;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
-          <mxGeometry x="728" y="16" width="292" height="760" as="geometry" />
+        <mxCell id="lane3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F7F4;strokeColor=#D3E2D8;fontFamily=Malgun Gothic;fontSize=15;fontStyle=1;fontColor=#1F5C3E;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" value="외부 인프라" vertex="1">
+          <mxGeometry height="760" width="292" x="728" y="16" as="geometry" />
         </mxCell>
-        <mxCell id="lane4" value="블록체인" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBF7F3;strokeColor=#EADFD4;fontFamily=Malgun Gothic;fontSize=15;fontStyle=1;fontColor=#8A4B1F;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
-          <mxGeometry x="1092" y="16" width="540" height="760" as="geometry" />
+        <mxCell id="lane4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBF7F3;strokeColor=#EADFD4;fontFamily=Malgun Gothic;fontSize=15;fontStyle=1;fontColor=#8A4B1F;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" value="블록체인" vertex="1">
+          <mxGeometry height="760" width="540" x="1092" y="16" as="geometry" />
         </mxCell>
-        <mxCell id="app" value="&lt;b&gt;EasyDeFi 웹 앱&lt;/b&gt;&lt;br&gt;Next.js · React" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3E6F99;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="36" y="58" width="236" height="64" as="geometry" />
+        <mxCell id="app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3E6F99;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;EasyDeFi 웹 앱&lt;/b&gt;&lt;br&gt;Next.js · React" vertex="1">
+          <mxGeometry height="64" width="236" x="36" y="58" as="geometry" />
         </mxCell>
-        <mxCell id="sdk" value="&lt;b&gt;Privy 임베디드 지갑&lt;/b&gt;&lt;br&gt;로그인 세션에서만 서명" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3E6F99;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="36" y="168" width="236" height="64" as="geometry" />
+        <mxCell id="sdk" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3E6F99;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Privy 임베디드 지갑&lt;/b&gt;&lt;br&gt;로그인 세션에서만 서명" vertex="1">
+          <mxGeometry height="64" width="236" x="36" y="168" as="geometry" />
         </mxCell>
-        <mxCell id="deviceNote" value="잔액은 브라우저가 체인 RPC를 직접 읽는다. 바꾸기는 LI.FI를 호출한다. 시드 구문 입력은 없다." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;" vertex="1" parent="1">
-          <mxGeometry x="36" y="268" width="236" height="80" as="geometry" />
+        <mxCell id="deviceNote" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;" value="잔액은 브라우저가 체인 RPC를 직접 조회" vertex="1">
+          <mxGeometry height="80" width="236" x="36" y="268" as="geometry" />
         </mxCell>
-        <mxCell id="api" value="&lt;b&gt;Next.js API&lt;/b&gt;&lt;br&gt;거래 기록 · 결제 비밀번호&lt;br&gt;지갑 등록 · 입금 웹훅" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#8D7358;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="384" y="54" width="252" height="72" as="geometry" />
+        <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#8D7358;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Next.js API&lt;/b&gt;&lt;br&gt;거래 기록 · 결제 비밀번호&lt;br&gt;지갑 등록 · 입금 웹훅" vertex="1">
+          <mxGeometry height="72" width="252" x="384" y="54" as="geometry" />
         </mxCell>
-        <mxCell id="db" value="&lt;b&gt;Supabase&lt;/b&gt;&lt;br&gt;입금 주소 · 거래 기록&lt;br&gt;결제 비밀번호 해시" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#8D7358;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="384" y="210" width="252" height="100" as="geometry" />
+        <mxCell id="db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#8D7358;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Supabase&lt;/b&gt;&lt;br&gt;입금 주소 · 거래 기록&lt;br&gt;결제 비밀번호 해시" vertex="1">
+          <mxGeometry height="100" width="252" x="384" y="210" as="geometry" />
         </mxCell>
-        <mxCell id="serverNote" value="서버와 데이터베이스에는 서명 키가 없다. 저장된 정보만으로 사용자 자산을 옮길 수 없다." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;" vertex="1" parent="1">
-          <mxGeometry x="384" y="360" width="252" height="70" as="geometry" />
+        <mxCell id="serverNote" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Malgun Gothic;fontSize=12;fontColor=#4E5968;" value="서버와 데이터베이스에는 서명 키가 없다. 저장된 정보만으로 사용자 자산을 옮길 수 없다." vertex="1">
+          <mxGeometry height="70" width="240" x="396" y="370" as="geometry" />
         </mxCell>
-        <mxCell id="privy" value="&lt;b&gt;Privy 키 인프라&lt;/b&gt;&lt;br&gt;분할 보관된 서명 키" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="748" y="168" width="252" height="64" as="geometry" />
+        <mxCell id="privy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Privy 키 인프라&lt;/b&gt;&lt;br&gt;분할 보관된 서명 키" vertex="1">
+          <mxGeometry height="64" width="252" x="748" y="168" as="geometry" />
         </mxCell>
-        <mxCell id="pimlico" value="&lt;b&gt;Pimlico&lt;/b&gt;&lt;br&gt;Bundler · USDC Paymaster" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="748" y="300" width="252" height="64" as="geometry" />
+        <mxCell id="pimlico" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Pimlico&lt;/b&gt;&lt;br&gt;Bundler · USDC Paymaster" vertex="1">
+          <mxGeometry height="64" width="252" x="748" y="300" as="geometry" />
         </mxCell>
-        <mxCell id="alchemy" value="&lt;b&gt;Alchemy&lt;/b&gt;&lt;br&gt;입금 Address Activity" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="748" y="392" width="252" height="64" as="geometry" />
+        <mxCell id="alchemy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Alchemy&lt;/b&gt;&lt;br&gt;입금 Address Activity 감지(webhook)" vertex="1">
+          <mxGeometry height="64" width="252" x="748" y="392" as="geometry" />
         </mxCell>
-        <mxCell id="lifi" value="&lt;b&gt;LI.FI&lt;/b&gt;&lt;br&gt;브릿지 · 스왑" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="748" y="484" width="252" height="58" as="geometry" />
+        <mxCell id="lifi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;LI.FI&lt;/b&gt;&lt;br&gt;브릿지 · 스왑" vertex="1">
+          <mxGeometry height="58" width="252" x="748" y="484" as="geometry" />
         </mxCell>
-        <mxCell id="yieldapi" value="&lt;b&gt;Aave · Morpho API&lt;/b&gt;&lt;br&gt;APY · 포지션 이력" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="748" y="566" width="252" height="58" as="geometry" />
+        <mxCell id="yieldapi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Aave · Morpho API&lt;/b&gt;&lt;br&gt;APY · 포지션 이력, 예치 활동 담당" vertex="1">
+          <mxGeometry height="58" width="252" x="748" y="566" as="geometry" />
         </mxCell>
-        <mxCell id="rpc" value="&lt;b&gt;체인 RPC&lt;/b&gt;&lt;br&gt;잔액 · 영수증" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="748" y="648" width="252" height="58" as="geometry" />
+        <mxCell id="rpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3D7A58;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;체인 RPC&lt;/b&gt;&lt;br&gt;잔액 · 영수증 조회" vertex="1">
+          <mxGeometry height="58" width="252" x="748" y="648" as="geometry" />
         </mxCell>
-        <mxCell id="kernel" value="&lt;b&gt;Kernel 스마트 계정&lt;/b&gt;&lt;br&gt;ERC-4337 · EntryPoint 0.7&lt;br&gt;소유자: Privy 임베디드 EOA" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="1116" y="290" width="492" height="84" as="geometry" />
+        <mxCell id="kernel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Kernel 스마트 계정&lt;/b&gt;&lt;br&gt;ERC-4337 · EntryPoint 0.7&lt;br&gt;소유자(Owner): Privy 임베디드 EOA" vertex="1">
+          <mxGeometry height="84" width="492" x="1116" y="290" as="geometry" />
         </mxCell>
-        <mxCell id="aave" value="&lt;b&gt;Aave V3 Pool&lt;/b&gt;&lt;br&gt;Base USDC" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="1116" y="430" width="234" height="68" as="geometry" />
+        <mxCell id="aave" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Aave V3 Pool&lt;/b&gt;&lt;br&gt;Base USDC" vertex="1">
+          <mxGeometry height="68" width="234" x="1116" y="430" as="geometry" />
         </mxCell>
-        <mxCell id="morpho" value="&lt;b&gt;Morpho Vault V2&lt;/b&gt;&lt;br&gt;Steakhouse Prime USDC" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" vertex="1" parent="1">
-          <mxGeometry x="1374" y="430" width="234" height="68" as="geometry" />
+        <mxCell id="morpho" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;" value="&lt;b&gt;Morpho Vault V2&lt;/b&gt;&lt;br&gt;Steakhouse Prime USDC" vertex="1">
+          <mxGeometry height="68" width="234" x="1374" y="430" as="geometry" />
         </mxCell>
-        <mxCell id="chains" value="&lt;b&gt;자산이 있는 계정&lt;/b&gt;&lt;br&gt;이더리움 · Base · Arc → Kernel&lt;br&gt;Kaia → 임베디드 EOA&lt;br&gt;Solana → Privy Solana 지갑" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;align=left;spacingLeft=14;" vertex="1" parent="1">
-          <mxGeometry x="1116" y="528" width="492" height="96" as="geometry" />
+        <mxCell id="chains" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C56A2A;fontFamily=Malgun Gothic;fontSize=13;fontColor=#191F28;align=left;spacingLeft=14;" value="&lt;b&gt;자산이 들어있는 계정&lt;/b&gt;&lt;br&gt;이더리움 · Base · Arc → Kernel(스마트 계정)&lt;br&gt;Kaia → 임베디드 EOA&lt;br&gt;Solana → Privy Solana 지갑" vertex="1">
+          <mxGeometry height="96" width="492" x="1116" y="528" as="geometry" />
         </mxCell>
-        <mxCell id="e1" value="기록 조회 · 저장" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="e1" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" value="기록 조회 · 저장">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="272" y="90" as="sourcePoint" />
             <mxPoint x="384" y="90" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e2" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;" edge="1" parent="1">
+        <mxCell id="e2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="510" y="126" as="sourcePoint" />
             <mxPoint x="510" y="210" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e3" value="서명 요청" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#F4F8FC;" edge="1" parent="1">
+        <mxCell id="e3" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#F4F8FC;" value="서명 요청">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="154" y="122" as="sourcePoint" />
             <mxPoint x="154" y="168" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e4" value="인증 후 서명" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="e4" edge="1" parent="1" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" value="인증 후 서명">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="272" y="186" as="sourcePoint" />
             <mxPoint x="748" y="186" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e5" value="UserOperation" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="e5" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" value="UserOperation">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="272" y="216" as="sourcePoint" />
-            <mxPoint x="748" y="332" as="targetPoint" />
             <Array as="points">
               <mxPoint x="328" y="216" />
               <mxPoint x="328" y="332" />
             </Array>
+            <mxPoint x="272" y="216" as="sourcePoint" />
+            <mxPoint x="748" y="332" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" value="제출" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="e6" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" value="제출">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1000" y="332" as="sourcePoint" />
             <mxPoint x="1116" y="332" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e7" value="예치 · 인출" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FBF7F3;" edge="1" parent="1">
+        <mxCell id="e7" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FBF7F3;" value="예치 · 인출">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1233" y="374" as="sourcePoint" />
             <mxPoint x="1233" y="430" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e8" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;" edge="1" parent="1">
+        <mxCell id="e8" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1491" y="374" as="sourcePoint" />
             <mxPoint x="1491" y="430" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e9" value="입금 이벤트" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="e9" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#4E5968;fontFamily=Malgun Gothic;fontSize=11;fontColor=#4E5968;labelBackgroundColor=#FFFFFF;" value="입금 이벤트">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="748" y="424" as="sourcePoint" />
-            <mxPoint x="636" y="90" as="targetPoint" />
             <Array as="points">
               <mxPoint x="692" y="424" />
               <mxPoint x="692" y="90" />
             </Array>
+            <mxPoint x="748" y="424" as="sourcePoint" />
+            <mxPoint x="636" y="90" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e12" value="서명 키 없음 · 자산 이동 불가" style="endArrow=block;endFill=0;dashed=1;html=1;strokeColor=#F04452;fontFamily=Malgun Gothic;fontSize=12;fontStyle=1;fontColor=#F04452;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="e12" edge="1" parent="1" style="endArrow=block;endFill=0;dashed=1;html=1;strokeColor=#F04452;fontFamily=Malgun Gothic;fontSize=12;fontStyle=1;fontColor=#F04452;labelBackgroundColor=#FFFFFF;" value="서명 키 없음 · 자산 이동 불가">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="510" y="742" as="sourcePoint" />
             <mxPoint x="1362" y="742" as="targetPoint" />
