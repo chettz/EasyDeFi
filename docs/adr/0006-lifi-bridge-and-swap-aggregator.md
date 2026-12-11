@@ -1,7 +1,8 @@
 # 0006. LI.FI로 브릿지·스왑(체인 간 전환) 연동
 
-- 상태: 제안됨
+- 상태: 승인됨
 - 날짜: 2026-11-30
+- 갱신: 2026-12-11. 도착지 선택과 Widget 실행이 반영된 구현에 맞춘다.
 
 ## 배경
 
@@ -18,15 +19,17 @@
 
 ## 결정
 
-- **체인 간 전환(브릿지)과 스왑의 1차 연동 계층으로 LI.FI를 채택한다.** (`@lifi/sdk` 기준, Widget은 프로토타입·참고용으로만 검토)
-- 실행 주소는 **Kernel 스마트 계정 주소**를 `fromAddress` / 수신 주소로 쓴다. 서명은 기존과 같이 Privy 임베디드 소유자 EOA + `smartAccountClient`(Pimlico)로 보낸다. Widget만 꽂아 EOA로 실행하게 두지 않는다.
-- **도착 체인·토큰 고정은 1차 연동·테스트 범위일 뿐이다.** 처음에는 도착지를 **Base + USDC**(Kernel 잔액)로 고정해 Kernel 실행·Paymaster·상태 추적을 검증한다. 이후 앱 화면에서 사용자가 도착 체인·토큰을 고를 수 있게 확장한다(지원 목록 allowlist·가스·최소 금액 안내 포함). 예치 유입용 기본값으로 Base USDC 추천은 유지할 수 있다.
-- 도착 후 Aave·Morpho 예치는 1차에 기존 예치 화면으로 연결하고, 이후 LI.FI destination contract call로 “도착과 동시에 예치”까지 확장할 수 있다.
-- CCTP·Across 등은 **직접 1차 연동하지 않는다.** USDC 구간에서 LI.FI가 해당 경로를 고르면 결과적으로 쓰일 수 있다.
-- 동일 체인 스왑만 필요할 때는 LI.FI on-chain 라우트 또는 추후 Uniswap/0x를 보조로 둘 수 있으나, 크로스체인 UX의 단일 진입점은 LI.FI로 둔다.
-- 외부 지갑(SIWE) 사용자는 [0004](0004-defer-eip7702-for-external-wallets.md)와 같이 Kernel 실행이 없으므로, 브릿지·스왑도 **임베디드 지갑 사용자에게 먼저** 연다.
-- 결제 비밀번호가 켜져 있으면 넣기·출금과 같이 실행 전 서버 확인을 적용한다([0003](0003-server-checked-payment-pin.md)).
-- 거래내역에는 LI.FI 실행 해시·상태를 기록할 API를 둔다. 크로스체인 완료는 LI.FI status API로 폴링한다.
+- **체인 간 전환(브릿지)과 스왑의 연동 계층은 LI.FI다.** 화면은 `@lifi/widget`이고, 견적·상태·가스 안내는 `/api/lifi/quote`, `/api/lifi/status`, `/api/lifi/gas`가 프록시한다.
+- Widget이 임베디드 EOA 잔액으로 실행하지 않게, 서명 지갑은 `createKernelEip1193Provider`로 감싼다(`lib/lifi/kernel-eip1193-provider.ts`). 이더리움·Sepolia·Base·Base Sepolia에서는 `eth_sendTransaction`을 Kernel UserOperation으로 보내고, 가스는 Pimlico USDC Paymaster가 정산한다.
+- Kaia는 Kernel이 없다. 같은 provider가 Privy 임베디드 EOA로 통과하고, 수신 주소도 EOA다.
+- 수신 주소는 도착 체인에 따라 고정하고 Widget의 수신 주소 입력은 숨긴다. EVM(Kaia 제외)은 Kernel, Kaia는 EOA, Solana는 Privy Solana 지갑이다.
+- 출발·도착은 allowlist다(`lib/lifi/config.ts`). 기본 추천 도착지는 Base USDC이고, 사용자는 allowlist 안에서 도착 체인·토큰을 고른다.
+- allowlist에는 Arc·Solana가 있다. Widget에 연결된 서명 지갑은 이더리움·Sepolia·Base·Base Sepolia·Kaia뿐이다. Arc 실행과 Solana 출발 서명은 이 지갑에 없다.
+- 도착과 동시에 예치하는 destination call은 하지 않는다. Base USDC로 도착하면 기존 예치 화면으로 연결한다.
+- CCTP·Across 등은 직접 연동하지 않는다. USDC 구간에서 LI.FI가 해당 경로를 고르면 결과적으로 쓰일 수 있다.
+- 외부 지갑(SIWE) 사용자는 [0004](0004-defer-eip7702-for-external-wallets.md)와 같이 Kernel 실행이 없으므로 바꾸기를 쓰지 않는다.
+- 결제 비밀번호가 켜져 있으면 실행 전 `bridge_swap` 승인을 받는다([0003](0003-server-checked-payment-pin.md)).
+- 거래 기록은 `/api/transactions/bridge`다. 크로스체인 완료는 LI.FI status를 폴링해 갱신한다.
 
 ## 검토한 대안
 
@@ -39,16 +42,9 @@
 
 ## 기대 결과
 
-- 장점: 한 SDK로 브릿지·스왑·상태 추적을 묶어, 사용자가 자산을 원하는 체인·토큰(1차는 Base USDC)으로 모은 뒤 예치로 이어가기 쉽다.
+- 장점: 브릿지·스왑·상태 추적을 LI.FI로 묶어, 사용자가 allowlist 안의 체인·토큰으로 자산을 모은 뒤 예치로 이어간다. 기본 추천은 Base USDC다.
 - 장점: CCTP·Across 등을 직접 유지보수하지 않고도, 견적 시점에 유리한 경로를 고를 수 있다.
-- 단점: LI.FI·하위 브릿지/DEX 장애나 정책 변경에 실행이 막힐 수 있다. 수수료·슬리피지·최소 금액은 LI.FI 견적에 의존한다.
-- 단점: Kernel + ERC-20 Paymaster와 맞지 않는(네이티브 가스 필수) 라우트는 필터하거나 UX로 안내해야 한다. 스마트계정·Permit(EIP-2612) 호환을 위해 message signing 비활성·표준 approve 경로를 우선한다.
-- 단점: Widget 기본 연동은 Kernel 잔액과 어긋나기 쉬워, 커스텀 실행 래퍼를 구현해야 한다.
-- 후속(개발 단계):
-  1. **D0 준비**: integrator·API 키, 출발 allowlist, 도착 임시 고정(Base USDC)
-  2. **D1 견적**: `getRoutes`/`getQuote` + 견적 UI (도착 고정)
-  3. **D2 실행**: Kernel + Pimlico로 라우트 실행, PIN, 상태 표시
-  4. **D3 기록**: status 폴링, 거래내역 API, 예치 화면 딥링크
-  5. **D4 정보구조**: 탭을 바꾸기(브릿지&스왑)로, 입금·출금은 내 자산으로
-  6. **D5 도착지 개방**: 앱에서 도착 체인·토큰 선택 (allowlist·가스·최소액)
-  7. **D6 확장**: destination call(도착+예치), Solana 출발·Relay 보완은 사용 데이터 보고 재검토
+- 단점: LI.FI·하위 브릿지/DEX 장애나 정책 변경에 바꾸기가 막힌다. 수수료·슬리피지·최소 금액은 LI.FI 견적에 의존한다.
+- 단점: 서명 지갑은 이더리움·Base 계열과 Kaia만 연결돼 있다. Arc·Solana는 목록에 있어도 그 체인에서 출발하는 실행은 되지 않는다.
+- 단점: Widget의 기본 지갑은 Kernel 잔액과 어긋나, EIP-1193 래퍼로 UserOperation을 대신 보낸다. message signing은 끄고 표준 approve를 쓴다.
+- 남음: 도착과 동시에 예치하는 destination call, Arc·Solana 출발 실행. Relay 보완은 사용 데이터를 보고 재검토한다.

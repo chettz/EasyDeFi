@@ -14,7 +14,7 @@ Kernel 스마트 계정([0001](0001-kernel-smart-account-owned-by-privy-eoa.md))
 - 번들러는 Pimlico를 쓴다(`https://api.pimlico.io/v2/{chainId}/rpc`).
 - 이더리움, Sepolia, Base, Base Sepolia에서는 Pimlico ERC-20 Paymaster로 **사용자가 USDC로 가스를 낸다**. `prepareUserOperationForErc20Paymaster`와 `paymasterContext: { token: USDC }`를 쓰고, 화면에는 `estimateErc20PaymasterCost`로 계산한 USDC 수수료를 미리 보여준다(`lib/paymaster/fee-client.ts`).
 - Arc·Arc Testnet은 USDC가 네이티브 가스 토큰이므로 Paymaster 없이 Pimlico 번들러만 쓴다(`lib/withdraw/arc-fee-client.ts`).
-- ZeroDev SDK(`@zerodev/sdk`)는 계정 생성이 필요한 경우에만 쓰고, 전송 인프라는 Pimlico로 통일한다.
+- 계정 생성과 UserOperation 전송은 permissionless와 Pimlico로 한다. `@zerodev/sdk`는 의존성에 남아 있으나 코드에서 쓰지 않는다([0004](0004-defer-eip7702-for-external-wallets.md)).
 
 ## 검토한 대안
 
@@ -24,8 +24,8 @@ Kernel 스마트 계정([0001](0001-kernel-smart-account-owned-by-privy-eoa.md))
 
 ## 결과
 
-- 장점: 사용자는 USDC만으로 출금과 Aave 넣기·빼기 등의 defi 서비스를 이용할 수 있고, 앱은 가스비를 떠안지 않는다.
+- 장점: 사용자는 USDC만으로 출금, Aave·Morpho 넣기·빼기, 이더리움·Base 계열 바꾸기를 할 수 있고, 앱은 가스비를 떠안지 않는다.
 - 장점: Paymaster 허용량이 부족하면 `approve(Paymaster)` 호출이 배치 맨 앞에 자동으로 붙어, 별도 승인 절차가 없다.
-- 단점: Pimlico가 멈추면 이더리움·Base·Arc 출금과 Aave 넣기·빼기, 수수료 견적이 모두 막힌다.
-- 단점: Pimlico가 지원 토큰이나 수수료 정책을 바꾸면 이더리움·Base의 출금과 예치가 영향을 받는다.
+- 단점: Pimlico가 멈추면 이더리움·Base·Arc 출금, Aave·Morpho 넣기·빼기, 이더리움·Base 계열 바꾸기, 수수료 견적이 막힌다. Kaia 출금·바꾸기는 해당하지 않는다.
+- 단점: Pimlico가 지원 토큰이나 수수료 정책을 바꾸면 이더리움·Base의 출금, 예치, 바꾸기가 영향을 받는다.
 - 후속: 프로덕션 전에 API 키를 서버 프록시 뒤로 옮기는 방안을 검토한다. 지금은 `NEXT_PUBLIC_PIMLICO_API_KEY`로 브라우저에 노출된다.
