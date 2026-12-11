@@ -66,10 +66,22 @@ function eventLog(
   dataArgs: readonly { type: string }[],
   dataValues: readonly bigint[],
 ): Log {
+  const encoded = encodeEventTopics({ abi, eventName: "Withdraw", args });
+  const topics = encoded.filter((topic): topic is `0x${string}` => typeof topic === "string");
+  const signature = topics[0];
+  if (!signature || topics.length !== encoded.length) {
+    throw new Error("Withdraw event topics could not be encoded.");
+  }
   return {
     address,
-    topics: encodeEventTopics({ abi, eventName: "Withdraw", args }),
+    topics: [signature, ...topics.slice(1)],
     data: encodeAbiParameters(dataArgs, [...dataValues]),
+    blockHash: null,
+    blockNumber: null,
+    logIndex: null,
+    transactionHash: null,
+    transactionIndex: null,
+    removed: false,
   };
 }
 
