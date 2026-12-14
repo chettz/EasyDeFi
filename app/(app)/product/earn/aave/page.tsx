@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MetricHelp } from "@/features/earn/metric-help";
 import { getBaseUsdcReserveDetail } from "@/lib/aave/base-usdc-reserve";
 import { getBaseUsdcSupplyApy } from "@/lib/aave/base-usdc-supply-apy";
 import { AaveYieldHero } from "./yield-hero";
@@ -72,9 +73,7 @@ export default async function AaveEarnDetailPage() {
             <div key={label} className="earn-detail-row">
               <span className="earn-detail-label">
                 {label}
-                <span className="earn-detail-help" aria-hidden="true">
-                  ?
-                </span>
+                <MetricHelp product="aave" label={label} />
               </span>
               <strong>{value ?? FAILED}</strong>
             </div>
@@ -85,30 +84,26 @@ export default async function AaveEarnDetailPage() {
           <div className="earn-detail-row">
             <span className="earn-detail-label">
               연 수익률
-              <span className="earn-detail-help" aria-hidden="true">
-                ?
-              </span>
+              <MetricHelp product="aave" label="연 수익률" />
             </span>
             <strong className="earn-detail-apy-value">{apy}</strong>
           </div>
           <div className="earn-detail-row">
             <span className="earn-detail-label">
               받는 토큰
-              <span className="earn-detail-help" aria-hidden="true">
-                ?
-              </span>
+              <MetricHelp product="aave" label="받는 토큰" />
             </span>
             <strong>{reserve ? `${reserve.aTokenSymbol}(Aave 예치 토큰)` : FAILED}</strong>
           </div>
         </div>
       </section>
       <section className="earn-detail-yield" aria-labelledby="yield-source-title">
-        <div className="earn-detail-yield-title">
+        <Link href="/product/earn/aave/how" className="earn-detail-yield-title">
           <h2 id="yield-source-title">수익은 어떻게 발생하나요?</h2>
-          <button type="button" className="earn-detail-more" aria-label="수익이 생기는 원리 더 보기">
+          <span className="earn-detail-more" aria-hidden="true">
             ›
-          </button>
-        </div>
+          </span>
+        </Link>
         <ol>
           {yieldSteps.map((step, index) => (
             <li key={step}>

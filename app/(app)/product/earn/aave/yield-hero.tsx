@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { MetricHelp } from "@/features/earn/metric-help";
 import type { AaveApyWindow } from "@/lib/aave/base-usdc-reserve";
 import { loadAaveApyHistory } from "./actions";
 
@@ -111,12 +112,16 @@ function chartPath(points: ApyPoint[]) {
   } as const;
 }
 
-export function AaveYieldHero({
+export function YieldHero({
   apy,
   initialHistory,
+  product,
+  loadHistory,
 }: {
   apy: string;
   initialHistory: ApyPoint[] | null;
+  product: "aave" | "morpho";
+  loadHistory: (window: AaveApyWindow) => Promise<ApyPoint[]>;
 }) {
   const [period, setPeriod] = useState<PeriodId>("1Y");
   const [history, setHistory] = useState<ApyPoint[] | null>(initialHistory);
@@ -161,7 +166,7 @@ export function AaveYieldHero({
     const id = ++requestId.current;
     setStatus("loading");
     try {
-      const nextHistory = await loadAaveApyHistory(PERIODS[nextIndex].window);
+      const nextHistory = await loadHistory(PERIODS[nextIndex].window);
       if (id !== requestId.current) return;
       cache.current.set(next, nextHistory);
       setHistory(nextHistory);
@@ -179,9 +184,7 @@ export function AaveYieldHero({
       <div className="earn-detail-hero-top">
         <p>
           연 수익률
-          <span className="earn-detail-help" aria-hidden="true">
-            ?
-          </span>
+          <MetricHelp product={product} label="연 수익률" />
         </p>
         <div className="earn-detail-periods" role="group" aria-label="수익률 기간">
           <span
@@ -241,7 +244,7 @@ export function AaveYieldHero({
                   aria-label={`${selected.id} 공급 연 수익률 그래프`}
                 >
                   <defs>
-                    <linearGradient id="earn-apy-fill" x1="0" y1="0" x2="0" y2="1">
+                    <linearGradient id={`earn-apy-fill-${product}`} x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor={toneColor} stopOpacity="0.28" />
                       <stop offset="100%" stopColor={toneColor} stopOpacity="0" />
                     </linearGradient>
@@ -258,7 +261,7 @@ export function AaveYieldHero({
                       vectorEffect="non-scaling-stroke"
                     />
                   ))}
-                  <path d={chart.area} fill="url(#earn-apy-fill)" />
+                  <path d={chart.area} fill={`url(#earn-apy-fill-${product})`} />
                   <path
                     d={chart.line}
                     fill="none"
@@ -299,7 +302,9 @@ export function AaveYieldHero({
                       }}
                     >
                       <span>{formatChartDate(hover.date)}</span>
-                      <strong>공급 연이율 {formatPercent(hover.apy)}</strong>
+                      <strong>
+                        {product === "aave" ? "공급 연이율" : "연 수익률"} {formatPercent(hover.apy)}
+                      </strong>
                     </p>
                   </>
                 ) : null}
@@ -317,4 +322,14 @@ export function AaveYieldHero({
       </div>
     </section>
   );
+}
+
+export function AaveYieldHero({
+  apy,
+  initialHistory,
+}: {
+  apy: string;
+  initialHistory: ApyPoint[] | null;
+}) {
+  return <YieldHero apy={apy} initialHistory={initialHistory} product="aave" loadHistory={loadAaveApyHistory} />;
 }

@@ -1446,6 +1446,72 @@ a.wallet-settings {
   color: #fff;
 }
 
+button.earn-detail-help {
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.earn-explain-backdrop {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(0 0 0 / 40%);
+}
+
+.earn-explain-sheet {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  border-radius: 24px 24px 0 0;
+  padding: 12px 20px calc(24px + env(safe-area-inset-bottom));
+  background: #fff;
+  color: #191f28;
+}
+
+.earn-explain-handle {
+  width: 36px;
+  height: 4px;
+  margin: 4px auto 0;
+  border-radius: 999px;
+  background: #d1d6db;
+}
+
+.earn-explain-sheet h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+}
+
+.earn-explain-sheet p {
+  margin: 0;
+  color: #4e5968;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.15px;
+}
+
+.earn-explain-close {
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #f2f4f6;
+  color: #191f28;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  cursor: pointer;
+}
+
 .earn-detail-yield {
   display: flex;
   flex-direction: column;
@@ -1461,6 +1527,11 @@ a.wallet-settings {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+a.earn-detail-yield-title {
+  color: inherit;
+  text-decoration: none;
 }
 
 .earn-detail-yield-title h2,
@@ -1522,6 +1593,174 @@ a.wallet-settings {
   line-height: 20px;
   letter-spacing: -0.13px;
   white-space: pre-line;
+}
+
+.earn-explain {
+  gap: 20px;
+  padding-bottom: 32px;
+  color: #1f1f24;
+}
+
+.earn-explain-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.earn-explain-title h1 {
+  margin: 0;
+  color: #1f1f24;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.44px;
+}
+
+.earn-explain-eyebrow,
+.earn-explain-block p,
+.earn-explain-risks p,
+.earn-explain-incident p {
+  margin: 0;
+}
+
+.earn-explain-eyebrow {
+  color: #73737a;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.12px;
+}
+
+.earn-explain-block,
+.earn-explain-risks,
+.earn-explain-incident,
+.earn-explain-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.earn-explain-block {
+  gap: 8px;
+}
+
+.earn-explain h2 {
+  margin: 0;
+  color: #1f1f24;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.15px;
+}
+
+.earn-explain-block p,
+.earn-explain-risks p,
+.earn-explain-incident p {
+  color: #3a3a42;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.13px;
+}
+
+.earn-explain-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  border-radius: 12px;
+  padding: 14px;
+  background: #f5f5f7;
+  list-style: none;
+}
+
+.earn-explain-flow li {
+  color: #1f1f24;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.13px;
+}
+
+.earn-explain-risks {
+  gap: 12px;
+}
+
+.earn-explain-risks ol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earn-explain-risks li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.earn-explain-risks li div {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.earn-explain-risks li span {
+  color: #b85c00;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.13px;
+}
+
+.earn-explain-risks li strong {
+  color: #1f1f24;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.14px;
+}
+
+.earn-explain-incident {
+  gap: 6px;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff4e5;
+}
+
+.earn-explain-incident h2 {
+  color: #b85c00;
+  font-size: 14px;
+  letter-spacing: -0.14px;
+}
+
+.earn-explain-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earn-explain-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #ebebef;
+  padding: 10px 0;
+  color: #1f1f24;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.13px;
+  text-decoration: none;
+}
+
+.earn-explain-links a span:last-child {
+  color: #8a8a93;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.14px;
 }
 
 .earn-detail-submit,

@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { getMorphoVaultV2Snapshot } from "@/lib/morpho/vault-v2-apy";
+import { MetricHelp } from "@/features/earn/metric-help";
+import { getMorphoVaultV2ApyHistory, getMorphoVaultV2Snapshot } from "@/lib/morpho/vault-v2-apy";
 import { MORPHO_BASE_CHAIN_ID, MORPHO_PRODUCT_NAME, STEAKHOUSE_PRIME_USDC } from "@/lib/morpho/vault-v2";
+import { YieldHero } from "../aave/yield-hero";
+import { loadMorphoApyHistory } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -31,12 +34,16 @@ function formatUtilization(totalRaw: string, liquidityRaw: string) {
 }
 
 export default async function MorphoEarnDetailPage() {
-  let snapshot = null;
-  try {
-    snapshot = await getMorphoVaultV2Snapshot(STEAKHOUSE_PRIME_USDC, MORPHO_BASE_CHAIN_ID);
-  } catch (cause) {
-    console.error(cause);
-  }
+  const [snapshot, history] = await Promise.all([
+    getMorphoVaultV2Snapshot(STEAKHOUSE_PRIME_USDC, MORPHO_BASE_CHAIN_ID).catch((cause) => {
+      console.error(cause);
+      return null;
+    }),
+    getMorphoVaultV2ApyHistory(STEAKHOUSE_PRIME_USDC, MORPHO_BASE_CHAIN_ID, "1년").catch((cause) => {
+      console.error(cause);
+      return null;
+    }),
+  ]);
   const apy = snapshot?.apy ?? FAILED;
   const poolRows = [
     ["볼트에 들어간 금액", snapshot ? formatUsdcAmount(snapshot.totalAssets) : null],
@@ -59,15 +66,12 @@ export default async function MorphoEarnDetailPage() {
         </svg>
         {MORPHO_PRODUCT_NAME}
       </Link>
-      <section className="earn-detail-hero" aria-label="연 수익률">
-        <p>
-          연 수익률
-          <span className="earn-detail-help" aria-hidden="true">
-            ?
-          </span>
-        </p>
-        <p className="earn-detail-apy">{apy}</p>
-      </section>
+      <YieldHero
+        product="morpho"
+        apy={apy}
+        initialHistory={history}
+        loadHistory={loadMorphoApyHistory}
+      />
       <section className="earn-detail-metrics" aria-label="볼트 정보">
         <div className="earn-detail-group">
           <h2>볼트 상태</h2>
@@ -75,9 +79,7 @@ export default async function MorphoEarnDetailPage() {
             <div key={label} className="earn-detail-row">
               <span className="earn-detail-label">
                 {label}
-                <span className="earn-detail-help" aria-hidden="true">
-                  ?
-                </span>
+                <MetricHelp product="morpho" label={label} />
               </span>
               <strong>{value ?? FAILED}</strong>
             </div>
@@ -88,27 +90,26 @@ export default async function MorphoEarnDetailPage() {
           <div className="earn-detail-row">
             <span className="earn-detail-label">
               연 수익률
-              <span className="earn-detail-help" aria-hidden="true">
-                ?
-              </span>
+              <MetricHelp product="morpho" label="연 수익률" />
             </span>
             <strong className="earn-detail-apy-value">{apy}</strong>
           </div>
           <div className="earn-detail-row">
             <span className="earn-detail-label">
               받는 토큰
-              <span className="earn-detail-help" aria-hidden="true">
-                ?
-              </span>
+              <MetricHelp product="morpho" label="받는 토큰" />
             </span>
             <strong>{snapshot ? `${snapshot.symbol}(Morpho 예치 토큰)` : FAILED}</strong>
           </div>
         </div>
       </section>
       <section className="earn-detail-yield" aria-labelledby="yield-source-title">
-        <div className="earn-detail-yield-title">
+        <Link href="/product/earn/morpho/how" className="earn-detail-yield-title">
           <h2 id="yield-source-title">수익은 어떻게 발생하나요?</h2>
-        </div>
+          <span className="earn-detail-more" aria-hidden="true">
+            ›
+          </span>
+        </Link>
         <ol>
           {yieldSteps.map((step, index) => (
             <li key={step}>
